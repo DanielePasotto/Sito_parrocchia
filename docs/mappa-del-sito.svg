@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1456 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mappa-del-sito-title mappa-del-sito-desc" id="mappa-del-sito-root">
+      <title id="mappa-del-sito-title">Mappa del sito dell'Unità Pastorale Zeviana</title>
+      <desc id="mappa-del-sito-desc">Albero delle 19 pagine del sito: dalla Home partono Avvisi, Attività, Le Parrocchie con sei sottopagine, I Servizi con tre, Modulistica, Contatti e le tre pagine legali del footer. La pagina 404 non è inclusa.</desc>
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');
+      #mappa-del-sito-root { font-family: 'Inter', system-ui, sans-serif; color: #293548; }
+      #mappa-del-sito-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#mappa-del-sito-root .diagram-container { overflow-x: visible; }
+}</style>
+  </defs>
+      <rect width="100%" height="100%" fill="#f6f3ee"/>
+
+      <!-- Titolo -->
+      <text x="40" y="64" fill="#293548" font-size="28" font-family="'Lora', Georgia, serif" font-weight="500" letter-spacing="-0.02em">Mappa del sito</text><text x="40" y="86" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">UNITÀ PASTORALE ZEVIANA · 19 PAGINE</text>
+
+      <!-- Connettori (prima dei nodi) -->
+      <path d="M728 92 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M728 128 H144 Q128 128 128 144 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M728 128 H1312 Q1328 128 1328 144 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M328 128 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M528 128 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M928 128 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M1128 128 V164" fill="none" stroke="#3b495c" stroke-width="1"/>
+      <path d="M448 216 V506 Q448 514 456 514 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M448 254 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M448 306 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M448 358 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M448 410 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M448 462 H460" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M648 216 V350 Q648 358 656 358 H660" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M648 254 H660" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M648 306 H660" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M1248 216 V350 Q1248 358 1256 358 H1260" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M1248 254 H1260" fill="none" stroke="#76808f" stroke-width="1"/>
+      <path d="M1248 306 H1260" fill="none" stroke="#76808f" stroke-width="1"/>
+
+      <!-- Nodi -->
+      <rect x="640" y="40" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="640" y="40" width="176" height="52" rx="6" fill="#256a40" stroke="#256a40" stroke-width="1" fill-opacity="0.08"/><text x="728" y="64" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Home</text><text x="728" y="79" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/</text>
+      <rect x="40" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="40" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="128" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Avvisi e Notizie</text><text x="128" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/avvisi/</text>
+      <rect x="240" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="240" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="328" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Attività e Corsi</text><text x="328" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/attivita/</text>
+      <rect x="440" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="440" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="528" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Le Parrocchie</text><text x="528" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/parrocchie/</text>
+      <rect x="460" y="232" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="232" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="252" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Zevio</text><text x="538" y="267" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">zevio</text>
+      <rect x="460" y="284" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="284" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="304" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Perzacco</text><text x="538" y="319" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">perzacco</text>
+      <rect x="460" y="336" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="336" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="356" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Volon</text><text x="538" y="371" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">volon</text>
+      <rect x="460" y="388" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="388" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="408" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Santa Maria di Zevio</text><text x="538" y="423" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">santa-maria-di-zevio</text>
+      <rect x="460" y="440" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="440" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="460" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Bosco di Zevio</text><text x="538" y="475" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bosco</text>
+      <rect x="460" y="492" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="460" y="492" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="538" y="512" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Palù</text><text x="538" y="527" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">palu</text>
+      <rect x="640" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="640" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="728" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">I Servizi</text><text x="728" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/servizi/</text>
+      <rect x="660" y="232" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="660" y="232" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="738" y="252" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Centro Caritas</text><text x="738" y="267" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">caritas</text>
+      <rect x="660" y="284" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="660" y="284" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="738" y="304" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Bibliotheca Jebethana</text><text x="738" y="319" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">biblioteca</text>
+      <rect x="660" y="336" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="660" y="336" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="738" y="356" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Consiglio Pastorale</text><text x="738" y="371" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">consiglio-pastorale</text>
+      <rect x="840" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="840" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="928" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Modulistica</text><text x="928" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/modulistica/</text>
+      <rect x="1040" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="1040" y="164" width="176" height="52" rx="6" fill="#ffffff" stroke="#293548" stroke-width="1"/><text x="1128" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Contatti</text><text x="1128" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/contatti/</text>
+      <rect x="1240" y="164" width="176" height="52" rx="6" fill="#f6f3ee"/><rect x="1240" y="164" width="176" height="52" rx="6" fill="#f6f3ee" stroke="#3b495c" stroke-width="1" stroke-dasharray="4,3"/><text x="1328" y="188" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Footer</text><text x="1328" y="203" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pagine legali</text>
+      <rect x="1260" y="232" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="1260" y="232" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="1338" y="252" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Informativa Privacy</text><text x="1338" y="267" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/privacy/</text>
+      <rect x="1260" y="284" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="1260" y="284" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="1338" y="304" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Cookie Policy</text><text x="1338" y="319" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/cookie/</text>
+      <rect x="1260" y="336" width="156" height="44" rx="6" fill="#f6f3ee"/><rect x="1260" y="336" width="156" height="44" rx="6" fill="#ffffff" stroke="#76808f" stroke-width="0.8"/><text x="1338" y="356" fill="#293548" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Accessibilità</text><text x="1338" y="371" fill="#596576" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/accessibilita/</text>
+
+      <!-- Legenda -->
+      <line x1="40" y1="576" x2="1416" y2="576" stroke="#d9d2c5" stroke-width="0.8"/>
+      <text x="40" y="604" fill="#3b495c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGENDA</text>
+      <rect x="160" y="592" width="20" height="14" rx="3" fill="#256a40" stroke="#256a40" stroke-width="1" fill-opacity="0.08"/>
+      <text x="188" y="604" fill="#3b495c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">PAGINA INIZIALE</text>
+      <rect x="360" y="592" width="20" height="14" rx="3" fill="#ffffff" stroke="#293548" stroke-width="1"/>
+      <text x="388" y="604" fill="#3b495c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">PAGINA DEL MENU</text>
+      <rect x="560" y="592" width="20" height="14" rx="3" fill="#ffffff" stroke="#76808f" stroke-width="1"/>
+      <text x="588" y="604" fill="#3b495c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">SOTTOPAGINA (INDIRIZZO = PADRE + NOME)</text>
+      <rect x="880" y="592" width="20" height="14" rx="3" fill="#f6f3ee" stroke="#3b495c" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="908" y="604" fill="#3b495c" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">GRUPPO DI LINK NEL FOOTER</text>
+    </svg>

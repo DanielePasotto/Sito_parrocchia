@@ -38,7 +38,8 @@ Sito_parrocchia/
 ├── docs/
 │   ├── GUIDA-EDITOR.md guida per chi scrive gli avvisi (senza codice)
 │   ├── CMS-SETUP.md    come attivare l'editor a moduli (Pages CMS)
-│   └── CONTENUTI.md    come modificare a mano i file dei contenuti
+│   ├── CONTENUTI.md    come modificare a mano i file dei contenuti
+│   └── mappa-del-sito.png  schema delle pagine (anche .svg e .html)
 ├── .pages.yml          configurazione dell'editor a moduli (Pages CMS)
 ├── .github/workflows/  pubblicazione automatica su GitHub Pages
 └── astro.config.mjs
@@ -50,6 +51,7 @@ Sito_parrocchia/
 - **Il colore del sito segue il tempo liturgico** (verde, viola, oro, rosso), calcolato dalla data di chi visita. Per provarlo aggiungi `?tempo=quaresima` all'indirizzo (anche `avvento`, `natale`, `pasqua`, `pentecoste`, `ordinario`). Il calcolo è in `src/lib/tempoLiturgico.ts`.
 - **Il modulo contatti non invia nulla da solo**: il sito è statico, quindi prepara un'email e la apre nel programma di posta di chi scrive. Per un invio vero serve un servizio esterno (per esempio Formspree).
 - **I PDF in `public/documents/` sono segnaposto** da sostituire con i moduli veri.
+- **Mappa del sito**: a ogni build su GitHub vengono generati `sitemap-index.xml` e `robots.txt` (non in locale, perché serve `SITE_URL`). Per farla leggere a Google registra il sito in [Search Console](https://search.google.com/search-console) e invia l'indirizzo `.../sitemap-index.xml`. Il `robots.txt` viene letto dai motori di ricerca solo se il sito sta sulla radice di un dominio: con l'indirizzo `github.io/Sito_parrocchia/` vale solo l'invio manuale; con un dominio proprio funziona da solo (imposta `SITE_URL` e `BASE_PATH: /` nel workflow).
 - **L'anno nel footer** si aggiorna a ogni build.
 - **Privacy e cookie**: le pagine `/privacy/` e `/cookie/` sono una bozza da far rileggere al parroco o alla curia. I dati dell'ente (nome, indirizzo, parroco, email) stanno in `src/data/ente.json`.
 - **Google Analytics** è spento finché non gli dai un ID di misurazione (formato `G-XXXXXXXXXX`): senza ID il sito non usa cookie e non mostra nessun banner. Con l'ID compare il banner di consenso e Analytics parte solo se il visitatore accetta. Per attivarlo:
