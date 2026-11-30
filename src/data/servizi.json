@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "caritas",
+    "nome": "Centro Caritas Unitario \"Don Francesco Perez\"",
+    "categoria": "Ascolto e Sostegno Familiare",
+    "descrizione": "Il centro Caritas Perez è l'espressione caritativa unificata delle nostre sei parrocchie. Funge da punto di riferimento per l'aiuto alle famiglie in situazione di disagio economico, sociale e relazionale nel nostro comune.",
+    "dettagli": "Attraverso i volontari, il centro offre un servizio di ascolto per capire i bisogni primari delle persone, distribuendo mensilmente pacchi di alimenti a lunga conservazione e capi di vestiario in buone condizioni. Collabora attivamente con i servizi sociali comunali.",
+    "sostegno": "Raccogliamo cibo non deperibile in fondo alle chiese di ciascuna parrocchia durante le messe domenicali. Per donare indumenti o collaborare come volontario di ascolto, contatta il centro ai recapiti a lato.",
+    "orari": [
+      { "titolo": "Centro di Ascolto", "valore": "Mercoledì dalle 15:00 alle 17:30" },
+      { "titolo": "Distribuzione Alimenti", "valore": "Sabato mattina (su appuntamento o convocazione)" }
+    ],
+    "indirizzo": "Via Roma 42, 37059 Zevio (VR)",
+    "telefono": "+39 345 123 4567",
+    "icona": "Heart",
+    "colore": "text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 border-red-100 dark:border-red-900/40",
+    "immagine": "caritas_perez.jpg"
+  },
+  {
+    "slug": "biblioteca",
+    "nome": "Bibliotheca Jebethana",
+    "categoria": "Cultura e Studio",
+    "descrizione": "La Bibliotheca Jebethana è la biblioteca storica e comunitaria della Parrocchia di Zevio. Ospita migliaia di volumi consultabili, con una sezione specializzata in storia locale, teologia, letteratura e catechesi per bambini e ragazzi.",
+    "dettagli": "È dotata di un'ampia e silenziosa aula studio per gli studenti universitari e delle scuole superiori, fornita di connessione Wi-Fi gratuita e postazioni attrezzate per lo studio individuale e di gruppo.",
+    "sostegno": "Se desideri donare libri storici o collaborare come volontario per l'apertura pomeridiana dell'aula studio, contatta la segreteria o vieni a trovarci negli orari di apertura.",
+    "orari": [
+      { "titolo": "Aula Studio e Prestiti", "valore": "Lunedì, Mercoledì, Venerdì: 15:30 - 18:30" }
+    ],
+    "indirizzo": "Secondo piano del centro parrocchiale di Zevio, Piazza Santa Toscana 99, 37059 Zevio (VR)",
+    "telefono": "+39 045 785 0061",
+    "icona": "BookOpen",
+    "colore": "text-blue-600 bg-blue-50 dark:bg-blue-950/30 dark:text-blue-400 border-blue-100 dark:border-blue-900/40",
+    "immagine": "biblioteca_jebethana.jpg"
+  },
+  {
+    "slug": "consiglio-pastorale",
+    "nome": "Consiglio Pastorale Unitario (CPU)",
+    "categoria": "Organi di Coordinamento",
+    "descrizione": "Il Consiglio Pastorale Unitario (CPU) è l'organismo ecclesiale composto dai rappresentanti laici delle sei parrocchie, dai sacerdoti e dai religiosi dell'unità. Ha compiti consultivi e di programmazione pastorale per l'intero territorio.",
+    "dettagli": "Il suo scopo è coordinare le attività catechistiche, liturgiche, giovanili e di carità, assicurando che le parrocchie camminino in sintonia e promuovendo iniziative comuni che valorizzino le peculiarità di ciascuna frazione. Si riunisce periodicamente per discutere le linee guida pastorali e organizzare le celebrazioni comunitarie.",
+    "sostegno": "I laici interessati a partecipare attivamente ai gruppi di lavoro del Consiglio Pastorale possono fare riferimento al proprio rappresentante parrocchiale o al parroco.",
+    "orari": [
+      { "titolo": "Incontri", "valore": "Convocazioni periodiche (solitamente mensili) comunicate ai consiglieri" }
+    ],
+    "indirizzo": "Piazza Santa Toscana 99, 37059 Zevio (VR)",
+    "telefono": "+39 045 785 0061",
+    "icona": "Scale",
+    "colore": "text-indigo-600 bg-indigo-50 dark:bg-indigo-950/30 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/40",
+    "immagine": "consiglio_pastorale.jpg"
+  }
+]

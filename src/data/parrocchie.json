@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "zevio",
+    "nome": "Zevio - San Pietro Apostolo",
+    "descrizione": "La parrocchia principale dell'Unità Pastorale, situata nel capoluogo comunale di Zevio.",
+    "storia": "Nel 903 sono ricordati alcuni preti qui residenti e nel 1135 si conosce il nome di un Arciprete (Adelardo) di Zevio. Eugenio III nel 1145 ricorda plebem Gebeti cum capellis et decimis. Il fonte battesimale antico era una vasca ottagonale liscia, di marmo rosso, forse del secolo 15º, ora una parte dimezzata si trova nel cortile della canonica. Tra la fine del XV e del XVI secolo la chiesa di epoca altomedievale venne riedificata e ampliata. Nel 1590 il vescovo di Rethimno (Creta), Lelio Zanchi, su licenza del vescovo di Verona Agostino Valier, consacrò il nuovo edificio. La chiesa attuale fu costruita tra il 1836 e il 1840 su progetto dell’architetto Francesco Ronzani. Ha un altare monumentale e quattro altari artisticamente importanti. Il campanile è del 1500. L’edificio si presenta come facciata a capanna in stile neoclassico.",
+    "indirizzo": "Piazza Santa Toscana 99, 37059 Zevio (VR)",
+    "telefono": [
+      "+39 045 785 0061",
+      "+39 045 605 0822"
+    ],
+    "email": [
+      "parrocozevio@unitapastoralezeviana.it",
+      "curatozevio@unitapastoralezeviana.it",
+      "segreteriazevio@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Luca Mainente (Parroco)",
+      "Don Jacopo Campagnari (Vicario)"
+    ],
+    "segreteria": "Lunedì - Sabato: 8:30 - 12:30",
+    "attivita": [
+      "Ragazzi",
+      "Ado e Giovani",
+      "Adulti e Famiglie",
+      "Corso Battesimi",
+      "Corso Fidanzati",
+      "Circolo NOI"
+    ],
+    "immagine": "chiesa_zevio.jpg"
+  },
+  {
+    "slug": "perzacco",
+    "nome": "Perzacco - San Bartolomeo Apostolo",
+    "descrizione": "Una vivace comunità parrocchiale radicata nella frazione di Perzacco.",
+    "storia": "La frazione di Perzacco si raccoglie attorno alla chiesa dedicata a San Bartolomeo Apostolo. La parrocchia si distingue per l'intensa vita comunitaria, le attività di catechesi per ragazzi e l'organizzazione del tradicional GREST estivo che accoglie decine di bambini e animatori della frazione.",
+    "indirizzo": "Via di Mezzo 11, 37059 Perzacco, Zevio (VR)",
+    "telefono": [
+      "+39 045 785 0061",
+      "+39 045 605 0822"
+    ],
+    "email": [
+      "parrocozevio@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Luca Mainente"
+    ],
+    "attivita": [
+      "Ragazzi",
+      "Animazione GREST",
+      "Modulistica Dedicata"
+    ],
+    "immagine": "chiesa_perzacco.jpeg"
+  },
+  {
+    "slug": "volon",
+    "nome": "Volon - Santissima Trinità e Madonna del Rosario",
+    "descrizione": "La comunità parrocchiale nella suggestiva frazione di Volon.",
+    "storia": "Smembrata da Zevio, fu costituita in parrocchia il 14 giugno 1942 dal vescovo di Verona Girolamo Cardinale. La chiesa parrocchiale è del 1929.",
+    "indirizzo": "Piazza della Repubblica 1, 37059 Volon, Zevio (VR)",
+    "telefono": [
+      "+39 045 785 0061",
+      "+39 045 605 0822"
+    ],
+    "email": [
+      "parrocovolon@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Luca Mainente"
+    ],
+    "attivita": [
+      "Avvisi Parrocchiali",
+      "Modulistica",
+      "Incontri di Preghiera"
+    ],
+    "immagine": "Chiesa_Volon.jpg"
+  },
+  {
+    "slug": "santa-maria-di-zevio",
+    "nome": "Santa Maria di Zevio - Natività della Beata Vergine Maria",
+    "descrizione": "Comunità parrocchiale di Santa Maria di Zevio, custode di un'importante devozione mariana.",
+    "storia": "La chiesa di Santa Maria sorge come cappella soggetta alla parrocchia di Zevio. È indicata per la prima volta nella carta dell’ Almagià redatta nel 1439. La parrocchia fu eretta il 21 marzo 1949 con territorio smembrato da Zevio, dal vescovo di Verona Girllamo Cardinale. La chiesa fu costruita nel 1820 in stile neoclassico. Ha il fonte battesimale, esagono in marmo rosso Verona con la data M.CCC.LXXXX.VIIII. L’edificio si presenta con facciata a capanna preceduta da pronao con colonne corinzie.",
+    "indirizzo": "Via I Maggio 34, 37059 Santa Maria di Zevio (VR)",
+    "telefono": [
+      "+39 045 785 0162"
+    ],
+    "email": [
+      "parrocosantamaria@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Flavio Silvestri (Parroco)",
+      "Padre Paolo Busetti (Collaboratore)"
+    ],
+    "attivita": [
+      "Avvisi Parrocchiali",
+      "Santuario Mariano",
+      "Modulistica",
+      "Caritas Locale"
+    ],
+    "immagine": "chiesa_santa_maria.jpg"
+  },
+  {
+    "slug": "bosco",
+    "nome": "Bosco di Zevio - Santissimo Nome di Maria",
+    "descrizione": "La comunità parrocchiale inserita nella frazione agricola di Bosco di Zevio.",
+    "storia": "La prima Chiesa di Bosco di Zevio fu edificata nel 1529 per volere del signor Francesco Servidei come cappella soggetta alla parrocchia di Zevio, dedicata a San Francesco e con il contributo economico del cud Antonio Perez. Nel 1993 è rettoria dipendente da Zevio. Fu eretta in parrocchia il 2 febbraio 1954. La chiesa parrocchiale è stata costruita nel 1852. L’edificio si presenta con facciata a capanna in stile neoclassico.",
+    "indirizzo": "Via della Chiesa 1, 37059 Bosco di Zevio (VR)",
+    "telefono": [
+      "+39 045 607 0009"
+    ],
+    "email": [
+      "parrocobosco@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Luca Mainente"
+    ],
+    "attivita": [
+      "Catechismo",
+      "Caritas Parrocchiale",
+      "Modulistica"
+    ],
+    "immagine": "chiesa_bosco_zevio.jpg"
+  },
+  {
+    "slug": "palu",
+    "nome": "Palù - San Zenone",
+    "descrizione": "La comunità parrocchiale del vicino comune e territorio di Palù, parte dell'Unità Pastorale.",
+    "storia": "Nel sec. XII fu bonificata parte di questa zona denominata palus Basseti. Nel 1526 è parrocchia col rector soggetta a Zevio. La nuova chiesa parrocchiale è stata costruita nel 1964 su disegno dell’arch. Marcello Zamarchi. È stata benedetta il 6 gennaio 1965. Il completamento è stato attuato nel 1988. Il campanile, disegno dell’architetto Claudio Casagrande è stato inaugurato nel dicembre 1987. Nel 2013 la chiesa è stata oggetto di un intervento di nuova sistemazione interna ed esterna. L’edificio si presenta con facciata in stile contemporaneo.",
+    "indirizzo": "Piazza San Giorgio 1, 37050 Palù (VR)",
+    "telefono": [
+      "+39 045 785 0505"
+    ],
+    "email": [
+      "parrocopalu@unitapastoralezeviana.it"
+    ],
+    "sacerdote": [
+      "Don Flavio Silvestri"
+    ],
+    "segreteria": "Venerdì: 16:00 - 18:00",
+    "attivita": [
+      "Avvisi Parrocchiali",
+      "Modulistica",
+      "Gruppo Famiglie"
+    ],
+    "immagine": "chiesa_palu.jpeg"
+  }
+]

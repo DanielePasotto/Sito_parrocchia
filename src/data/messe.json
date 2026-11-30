@@ -1,0 +1,135 @@
+[
+  {
+    "parrocchia": "zevio",
+    "tipo": "Feriale",
+    "giorno": "Lunedì - Venerdì",
+    "ora": "08:30",
+    "luogo": "Chiesa Arcipretale",
+    "note": "Preceduta dal Rosario alle 08:00"
+  },
+  {
+    "parrocchia": "zevio",
+    "tipo": "Prefestivo",
+    "giorno": "Sabato",
+    "ora": "18:30",
+    "luogo": "Chiesa Arcipretale",
+    "note": ""
+  },
+  {
+    "parrocchia": "zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "08:00",
+    "luogo": "Chiesa Arcipretale",
+    "note": ""
+  },
+  {
+    "parrocchia": "zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "10:30",
+    "luogo": "Chiesa Arcipretale",
+    "note": "Messa solenne animata dalla Corale"
+  },
+  {
+    "parrocchia": "zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "18:30",
+    "luogo": "Chiesa Arcipretale",
+    "note": "Messa per i giovani e le famiglie"
+  },
+  
+  {
+    "parrocchia": "perzacco",
+    "tipo": "Prefestivo",
+    "giorno": "Sabato",
+    "ora": "17:00",
+    "luogo": "Chiesa di Sant'Agostino",
+    "note": ""
+  },
+  {
+    "parrocchia": "perzacco",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "09:30",
+    "luogo": "Chiesa di Sant'Agostino",
+    "note": "Animata dal coro dei ragazzi del catechismo"
+  },
+  
+  {
+    "parrocchia": "volon",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "08:30",
+    "luogo": "Chiesa di San Giovanni Battista",
+    "note": ""
+  },
+  
+  {
+    "parrocchia": "santa-maria-di-zevio",
+    "tipo": "Feriale",
+    "giorno": "Martedì e Giovedì",
+    "ora": "18:00",
+    "luogo": "Santuario",
+    "note": ""
+  },
+  {
+    "parrocchia": "santa-maria-di-zevio",
+    "tipo": "Prefestivo",
+    "giorno": "Sabato",
+    "ora": "18:00",
+    "luogo": "Santuario",
+    "note": ""
+  },
+  {
+    "parrocchia": "santa-maria-di-zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "09:00",
+    "luogo": "Santuario",
+    "note": ""
+  },
+  {
+    "parrocchia": "santa-maria-di-zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "11:00",
+    "luogo": "Santuario",
+    "note": ""
+  },
+  {
+    "parrocchia": "santa-maria-di-zevio",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "18:00",
+    "luogo": "Santuario",
+    "note": ""
+  },
+  
+  {
+    "parrocchia": "bosco",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "10:00",
+    "luogo": "Chiesa di San Michele Arcangelo",
+    "note": ""
+  },
+  
+  {
+    "parrocchia": "palu",
+    "tipo": "Prefestivo",
+    "giorno": "Sabato",
+    "ora": "18:30",
+    "luogo": "Chiesa di San Giuseppe",
+    "note": ""
+  },
+  {
+    "parrocchia": "palu",
+    "tipo": "Festivo",
+    "giorno": "Domenica",
+    "ora": "10:00",
+    "luogo": "Chiesa di San Giuseppe",
+    "note": ""
+  }
+]

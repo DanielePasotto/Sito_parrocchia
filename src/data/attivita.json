@@ -1,0 +1,57 @@
+[
+  {
+    "id": "catechismo",
+    "titolo": "Catechismo e Iniziazione Cristiana",
+    "icona": "BookOpen",
+    "colore": "blu",
+    "descrizione": "Il cammino di iniziazione cristiana accompagna i bambini e i ragazzi dalla seconda elementare fino alla terza media, preparandoli a ricevere i sacramenti della Riconciliazione, della Comunione e della Confermazione (Cresima).",
+    "dettagli": [
+      "Incontri settimanali o quindicinali da ottobre a maggio.",
+      "Messa domenicale delle 10:30 (a Zevio) e delle 09:30 (a Perzacco) pensata per le famiglie.",
+      "Calendario specifico distribuito a inizio anno catechistico."
+    ],
+    "linkTesto": "Scarica Calendario Iscrizioni",
+    "linkHref": "/modulistica#iscrizione-catechismo"
+  },
+  {
+    "id": "giovani",
+    "titolo": "Gruppi Ragazzi, Adolescenti e Giovani",
+    "icona": "Users",
+    "colore": "blu",
+    "descrizione": "Momenti di crescita, condivisione e preghiera per i ragazzi del dopo-cresima (medie e superiori). I nostri gruppi adolescenti (Ado) si incontrano con cadenza settimanale per confrontarsi sulla fede e sulla vita quotidiana.",
+    "dettagli": [
+      "Gruppo Ragazzi (Medie): Venerdì sera in Oratorio.",
+      "Gruppo Ado (Superiori): Incontri settimanali e uscite formative.",
+      "Formazione Animatori: Percorso speciale per ragazzi interessati al GREST."
+    ],
+    "linkTesto": "Contattaci per iscriverti",
+    "linkHref": "/contatti"
+  },
+  {
+    "id": "corsi",
+    "titolo": "Preparazione ai Sacramenti (Corsi)",
+    "icona": "Heart",
+    "colore": "rosso",
+    "descrizione": "Offriamo percorsi specifici e accompagnamento per le tappe fondamentali della vita familiare e cristiana.",
+    "dettagli": [
+      "Corso Battesimi: Incontri di preparazione per i genitori che chiedono il battesimo per i propri figli. Si tengono solitamente una volta al mese.",
+      "Corso Fidanzati: Percorso in preparazione al matrimonio cristiano per coppie dell'intera unità pastorale, incentrato sul dialogo e sulla spiritualità di coppia."
+    ],
+    "linkTesto": "Calendario Battesimi e Corsi",
+    "linkHref": "/avvisi"
+  },
+  {
+    "id": "grest",
+    "titolo": "GREST (Gruppo Estivo)",
+    "icona": "FaceSlightlySmiling",
+    "colore": "verde",
+    "descrizione": "Il GREST è il momento forte dell'estate per bambini e ragazzi delle scuole elementari e medie. Due settimane di giochi, laboratori, balli di gruppo, preghiera e uscite, animati da un folto gruppo di adolescenti formati durante l'anno.",
+    "dettagli": [
+      "Grest Perzacco: Fine giugno - inizio luglio.",
+      "Grest Zevio: Fine giugno - inizio luglio.",
+      "Iscrizioni a partire da maggio. Moduli scaricabili nell'apposita sezione."
+    ],
+    "linkTesto": "Scarica Modulo Iscrizione GREST",
+    "linkHref": "/modulistica#iscrizione-grest-perzacco"
+  }
+]

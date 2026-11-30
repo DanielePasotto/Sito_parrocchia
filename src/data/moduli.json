@@ -1,0 +1,42 @@
+[
+  {
+    "id": "iscrizione-catechismo",
+    "titolo": "Modulo Iscrizione Catechismo 2026/2027",
+    "categoria": "Catechismo",
+    "formato": "PDF",
+    "descrizione": "Modulo unico di iscrizione ai percorsi di catechismo per bambini e ragazzi dalla 2ª elementare alla 3ª media.",
+    "url": "/documents/Modulo-Iscrizione-Catechismo.pdf"
+  },
+  {
+    "id": "autorizzazione-privacy-minori",
+    "titolo": "Consenso Privacy e Trattamento Immagini Minori",
+    "categoria": "Catechismo",
+    "formato": "PDF",
+    "descrizione": "Informativa privacy e modulo per il consenso all'uso delle immagini e dei dati per le attività pastorali dei minori.",
+    "url": "/documents/Consenso-Privacy-Minori.pdf"
+  },
+  {
+    "id": "iscrizione-grest-perzacco",
+    "titolo": "Scheda di Iscrizione GREST Perzacco 2026",
+    "categoria": "GREST",
+    "formato": "PDF",
+    "descrizione": "Modulo d'iscrizione e scheda sanitaria per i partecipanti del GREST di Perzacco.",
+    "url": "/documents/Iscrizione-Grest-Perzacco-2026.pdf"
+  },
+  {
+    "id": "richiesta-battesimo-bambini",
+    "titolo": "Domanda di Ammissione al Sacramento del Battesimo",
+    "categoria": "Sacramenti",
+    "formato": "PDF",
+    "descrizione": "Modulo da compilare a cura dei genitori per la richiesta di battesimo del proprio figlio.",
+    "url": "/documents/Richiesta-Battesimo.pdf"
+  },
+  {
+    "id": "utilizzo-sale-parrocchiali",
+    "titolo": "Richiesta Utilizzo Sale e Spazi Parrocchiali",
+    "categoria": "Sale e Spazi",
+    "formato": "PDF",
+    "descrizione": "Modulo di prenotazione e regolamento per l'utilizzo temporaneo dei saloni e dei campi dell'oratorio per compleanni o eventi associativi.",
+    "url": "/documents/Richiesta-Spazi-Parrocchiali.pdf"
+  }
+]
