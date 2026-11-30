@@ -1,0 +1,215 @@
+---
+import { Menu, X, ChevronDown, Landmark, Moon, Sun } from '@lucide/astro';
+import parrocchie from '../data/parrocchie.json';
+import servizi from '../data/servizi.json';
+import { href } from '../lib/url';
+import { nomeBreve, titoloBreve } from '../lib/testi';
+
+const percorso = Astro.url.pathname;
+const èPagina = (p: string) => percorso === href(p);
+const èSezione = (p: string) => percorso.startsWith(href(p));
+
+const linkPrimi = [
+  { nome: 'Home', url: '/' },
+  { nome: 'Avvisi e Notizie', url: '/avvisi' },
+  { nome: 'Attività e Corsi', url: '/attivita' },
+];
+const linkUltimi = [
+  { nome: 'Modulistica', url: '/modulistica' },
+  { nome: 'Contatti', url: '/contatti' },
+];
+
+const classeTema =
+  'p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors';
+
+const classeLink = (attivo: boolean) =>
+  `px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+    attivo
+      ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400'
+      : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60'
+  }`;
+
+const classeVoceMenu =
+  'block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors';
+const classeTuttiMenu =
+  'block px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50/55 dark:bg-blue-950/20 mb-1.5';
+const classeVoceMobile =
+  'px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 text-center shadow-sm';
+const classeTuttiMobile =
+  'col-span-2 px-3 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold text-center hover:bg-blue-700 transition-colors mb-2';
+const classeEtichettaMobile =
+  'block px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2';
+const classeSezioneMobile =
+  'bg-slate-50 dark:bg-slate-950/30 p-3 rounded-2xl border border-slate-100 dark:border-slate-800/80';
+---
+
+<header
+  class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <div class="flex-1 flex justify-start">
+        <a href={href('/')} class="flex items-center gap-3 group">
+          <div
+            class="flex items-center justify-center w-11 h-11 bg-blue-600 group-hover:bg-blue-700 text-white rounded-xl shadow-md transition-colors"
+          >
+            <Landmark class="w-6 h-6" />
+          </div>
+          <div>
+            <span
+              class="text-sm font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 block -mb-0.5 whitespace-nowrap"
+            >
+              Unità Pastorale
+            </span>
+            <span class="text-xl font-bold text-slate-800 dark:text-slate-100 font-serif leading-tight block">
+              Zeviana
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigazione desktop: i menu a tendina si aprono con hover o con il focus da tastiera -->
+      <nav class="hidden lg:flex items-center gap-1 lg:translate-x-8" aria-label="Principale">
+        {
+          linkPrimi.map((l) => (
+            <a href={href(l.url)} class={classeLink(èPagina(l.url))} aria-current={èPagina(l.url) ? 'page' : undefined}>
+              {l.nome}
+            </a>
+          ))
+        }
+
+        <div class="relative group">
+          <button type="button" class={`${classeLink(èSezione('/parrocchie'))} flex items-center gap-1`} aria-haspopup="true">
+            Le Parrocchie
+            <ChevronDown class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+          </button>
+          <div class="absolute left-0 top-full pt-1 w-64 hidden group-hover:block group-focus-within:block">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-2">
+              <a href={href('/parrocchie')} class={classeTuttiMenu}>Vedi tutte le Parrocchie</a>
+              {parrocchie.map((p) => <a href={href(`/parrocchie/${p.slug}`)} class={classeVoceMenu}>{nomeBreve(p.nome)}</a>)}
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class={`${classeLink(èSezione('/servizi'))} flex items-center gap-1`} aria-haspopup="true">
+            I Servizi
+            <ChevronDown class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+          </button>
+          <div class="absolute left-0 top-full pt-1 w-64 hidden group-hover:block group-focus-within:block">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-2">
+              <a href={href('/servizi')} class={classeTuttiMenu}>Vedi tutti i Servizi</a>
+              {servizi.map((s) => <a href={href(`/servizi/${s.slug}`)} class={classeVoceMenu}>{titoloBreve(s.nome)}</a>)}
+            </div>
+          </div>
+        </div>
+
+        {
+          linkUltimi.map((l) => (
+            <a href={href(l.url)} class={classeLink(èPagina(l.url))} aria-current={èPagina(l.url) ? 'page' : undefined}>
+              {l.nome}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden lg:flex flex-1 justify-end">
+        <button type="button" data-tema class={classeTema} aria-label="Passa al tema scuro" title="Tema chiaro / scuro">
+          <Moon class="w-5 h-5 dark:hidden" />
+          <Sun class="w-5 h-5 hidden dark:block" />
+        </button>
+      </div>
+
+      <div class="flex lg:hidden items-center gap-2">
+        <button type="button" data-tema class={classeTema} aria-label="Passa al tema scuro" title="Tema chiaro / scuro">
+          <Moon class="w-5 h-5 dark:hidden" />
+          <Sun class="w-5 h-5 hidden dark:block" />
+        </button>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="p-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200"
+          aria-label="Apri menu"
+          aria-expanded="false"
+          aria-controls="menu-mobile"
+        >
+          <Menu class="w-6 h-6" data-icona="apri" />
+          <X class="w-6 h-6 hidden" data-icona="chiudi" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu-mobile" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-4 pb-6 space-y-4">
+    <div class="grid grid-cols-1 gap-1">
+      {
+        [...linkPrimi, ...linkUltimi].map((l) => (
+          <a
+            href={href(l.url)}
+            aria-current={èPagina(l.url) ? 'page' : undefined}
+            class={`px-4 py-3 rounded-xl text-base font-bold flex items-center transition-colors ${
+              èPagina(l.url)
+                ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }`}
+          >
+            {l.nome}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class={classeSezioneMobile}>
+      <span class={classeEtichettaMobile}>Le Parrocchie dell'Unità</span>
+      <div class="grid grid-cols-2 gap-1">
+        <a href={href('/parrocchie')} class={classeTuttiMobile}>Vedi Tutte</a>
+        {parrocchie.map((p) => <a href={href(`/parrocchie/${p.slug}`)} class={classeVoceMobile}>{nomeBreve(p.nome)}</a>)}
+      </div>
+    </div>
+
+    <div class={classeSezioneMobile}>
+      <span class={classeEtichettaMobile}>I Servizi dell'Unità</span>
+      <div class="grid grid-cols-2 gap-1">
+        <a href={href('/servizi')} class={classeTuttiMobile}>Vedi Tutti</a>
+        {servizi.map((s) => <a href={href(`/servizi/${s.slug}`)} class={classeVoceMobile}>{titoloBreve(s.nome)}</a>)}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Tema chiaro/scuro: il valore scelto resta nel browser e viene applicato da BaseLayout a ogni pagina.
+  const radice = document.documentElement;
+  const bottoniTema = document.querySelectorAll<HTMLButtonElement>('[data-tema]');
+  const aggiornaEtichetta = () => {
+    const etichetta = radice.classList.contains('dark') ? 'Passa al tema chiaro' : 'Passa al tema scuro';
+    bottoniTema.forEach((b) => b.setAttribute('aria-label', etichetta));
+  };
+  aggiornaEtichetta();
+  bottoniTema.forEach((b) =>
+    b.addEventListener('click', () => {
+      const scuro = radice.classList.toggle('dark');
+      try {
+        localStorage.setItem('up-tema', scuro ? 'scuro' : 'chiaro');
+      } catch {
+        /* storage non disponibile: la scelta vale solo per questa pagina */
+      }
+      aggiornaEtichetta();
+    }),
+  );
+
+  const bottone = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-mobile');
+
+  bottone?.addEventListener('click', () => {
+    const aperto = menu?.classList.toggle('hidden') === false;
+    bottone.setAttribute('aria-expanded', String(aperto));
+    bottone.querySelector('[data-icona="apri"]')?.classList.toggle('hidden', aperto);
+    bottone.querySelector('[data-icona="chiudi"]')?.classList.toggle('hidden', !aperto);
+  });
+
+  // Esc chiude i menu a tendina aperti col focus
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+</script>

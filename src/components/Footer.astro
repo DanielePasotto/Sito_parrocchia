@@ -1,0 +1,116 @@
+---
+import { Landmark, Mail, Phone, MapPin, Heart } from '@lucide/astro';
+import parrocchie from '../data/parrocchie.json';
+import { href } from '../lib/url';
+import { nomeBreve } from '../lib/testi';
+import ente from '../data/ente.json';
+import { analyticsAttivo } from '../lib/analytics';
+
+const linkNavigazione = [
+  { nome: 'Avvisi Settimanali', url: '/avvisi' },
+  { nome: 'Attività e Catechismo', url: '/attivita' },
+  { nome: "I Servizi dell'Unità", url: '/servizi' },
+  { nome: 'Centro Caritas Perez', url: '/servizi/caritas' },
+  { nome: 'Bibliotheca Jebethana', url: '/servizi/biblioteca' },
+  { nome: 'Modulistica Download', url: '/modulistica' },
+  { nome: 'Contatti e Mappe', url: '/contatti' },
+];
+const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4';
+---
+
+<footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-xl">
+            <Landmark class="w-5 h-5" />
+          </div>
+          <span class="text-lg font-bold text-white font-serif tracking-tight">Unità Pastorale Zeviana</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          Una comunione di sei parrocchie che camminano insieme nella fede, nella speranza e nella carità.
+        </p>
+        <div class="space-y-2 pt-2 text-sm text-slate-200">
+          <div class="flex items-center gap-2">
+            <Phone class="w-4 h-4 text-blue-400 shrink-0" />
+            <span>+39 045 785 0061 (Segreteria)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <Mail class="w-4 h-4 text-blue-400 shrink-0" />
+            <span>segreteriazevio@unitapastoralezeviana.it</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <MapPin class="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+            <span>{ente.indirizzo}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class={titolo}>Navigazione</h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            linkNavigazione.map((l) => (
+              <li>
+                <a href={href(l.url)} class="hover:text-white transition-colors">{l.nome}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class={titolo}>Le Parrocchie</h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            parrocchie.map((p) => (
+              <li>
+                <a href={href(`/parrocchie/${p.slug}`)} class="hover:text-white transition-colors">{nomeBreve(p.nome)}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={titolo}>Segreteria Unica</h3>
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/50">
+          <span class="block text-xs font-bold text-slate-200 mb-1">Orari di Apertura:</span>
+          <p class="text-sm text-white font-semibold">Lunedì - Sabato: 8:30 - 12:30</p>
+          <span class="block text-xs text-slate-200 mt-2 leading-tight">
+            Presso la canonica di Zevio. Per certificati e colloqui si consiglia la prenotazione telefonica.
+          </span>
+        </div>
+        <div class="text-xs text-slate-300 pt-1">
+          <span>Appartenente alla </span>
+          <a
+            href="https://www.chiesadiverona.it/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-white transition-colors"
+          >
+            Diocesi di Verona
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="my-10 border-t border-slate-800"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+      <div>&copy; {new Date().getFullYear()} Unità Pastorale Zeviana. Tutti i diritti riservati.</div>
+      <div class="flex flex-wrap gap-4">
+        <a href={href('/privacy')} class="hover:text-white transition-colors">Informativa Privacy</a>
+        <a href={href('/cookie')} class="hover:text-white transition-colors">Cookie Policy</a>
+        {analyticsAttivo && <button type="button" data-gestisci-cookie class="hover:text-white transition-colors underline">Gestisci cookie</button>}
+        <a href={href('/accessibilita')} class="hover:text-white transition-colors">Dichiarazione di Accessibilità</a>
+      </div>
+      <div class="flex items-center gap-1">
+        <span>Realizzato con</span>
+        <Heart class="w-3 h-3 text-red-500 fill-red-500" />
+        <span>per la comunità</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { immagine } from '../lib/immagini';
+
+const chiese = [
+  { file: 'chiesa_zevio.jpg', alt: 'Chiesa di Santa Maria Assunta a Zevio', etichetta: 'Zevio', posizione: 'object-[center_35%]' },
+  { file: 'chiesa_santa_maria.jpg', alt: 'Santuario della Natività di Maria a Santa Maria di Zevio', etichetta: 'S. Maria', posizione: 'object-[center_30%]' },
+  { file: 'chiesa_perzacco.jpeg', alt: "Chiesa di Sant'Agostino a Perzacco", etichetta: 'Perzacco', posizione: 'object-[center_25%]' },
+  { file: 'Chiesa_Volon.jpg', alt: 'Chiesa di San Giovanni Battista a Volon', etichetta: 'Volon', posizione: 'object-[center_20%]' },
+  { file: 'chiesa_bosco_zevio.jpg', alt: 'Chiesa di San Michele Arcangelo a Bosco di Zevio', etichetta: 'Bosco', posizione: 'object-[center_35%]' },
+  { file: 'chiesa_palu.jpeg', alt: 'Chiesa di San Giuseppe a Palù', etichetta: 'Palù', posizione: 'object-[center_30%]' },
+];
+---
+
+<div
+  id="carosello"
+  class="relative w-full h-full min-h-[380px] md:min-h-[500px] bg-slate-950 overflow-hidden"
+  role="region"
+  aria-roledescription="carosello"
+  aria-label="Le chiese dell'Unità Pastorale"
+>
+  <div class="absolute inset-0 select-none pointer-events-none">
+    {
+      chiese.map((c, i) => (
+        <div
+          data-slide
+          class={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <Image
+            src={immagine(c.file)}
+            alt={c.alt}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 768px) 100vw, 42vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class={`w-full h-full object-cover ${c.posizione}`}
+          />
+        </div>
+      ))
+    }
+    <div class="absolute inset-0 bg-linear-to-t from-slate-950/70 via-transparent to-transparent"></div>
+  </div>
+
+  <div class="absolute bottom-4 left-0 right-0 z-20 flex flex-wrap justify-center items-center gap-1.5 px-3 select-none">
+    {
+      chiese.map((c, i) => (
+        <button
+          type="button"
+          data-vai={i}
+          title={c.alt}
+          aria-pressed={i === 0}
+          class={`px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors duration-300 ${
+            i === 0 ? 'bg-blue-600 text-white' : 'bg-white/20 hover:bg-white/30 text-slate-100'
+          }`}
+        >
+          {c.etichetta}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const radice = document.getElementById('carosello');
+  const slide = radice?.querySelectorAll<HTMLElement>('[data-slide]') ?? [];
+  const pulsanti = radice?.querySelectorAll<HTMLButtonElement>('[data-vai]') ?? [];
+  let corrente = 0;
+
+  function mostra(i: number) {
+    corrente = i;
+    slide.forEach((s, n) => {
+      s.classList.toggle('opacity-100', n === i);
+      s.classList.toggle('opacity-0', n !== i);
+    });
+    pulsanti.forEach((p, n) => {
+      p.setAttribute('aria-pressed', String(n === i));
+      p.classList.toggle('bg-blue-600', n === i);
+      p.classList.toggle('text-white', n === i);
+      p.classList.toggle('bg-white/20', n !== i);
+      p.classList.toggle('text-slate-100', n !== i);
+    });
+  }
+
+  pulsanti.forEach((p, n) => p.addEventListener('click', () => mostra(n)));
+
+  // Rotazione automatica ogni 6 secondi, tranne per chi ha chiesto meno animazioni.
+  if (slide.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => mostra((corrente + 1) % slide.length), 6000);
+  }
+</script>

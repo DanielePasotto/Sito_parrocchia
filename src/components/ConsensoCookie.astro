@@ -1,0 +1,138 @@
+---
+import { Cookie } from '@lucide/astro';
+import { GA_ID, analyticsAttivo } from '../lib/analytics';
+import { href } from '../lib/url';
+---
+
+{
+  analyticsAttivo && (
+    <>
+      <!-- Spostato a sinistra del pulsante accessibilità, che resta sempre raggiungibile. -->
+      <div
+        id="cookie-banner"
+        role="dialog"
+        aria-labelledby="cookie-titolo"
+        tabindex="-1"
+        class="hidden fixed bottom-4 left-4 right-4 sm:right-24 z-50 max-w-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl p-5 sm:p-6"
+      >
+        <div class="flex items-start gap-3">
+          <Cookie class="w-6 h-6 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+          <div class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <h2 id="cookie-titolo" class="font-bold text-base text-slate-900 dark:text-white font-serif">
+              Cookie per le statistiche
+            </h2>
+            <p class="leading-relaxed">
+              Usiamo Google Analytics per capire quali pagine sono più utili e migliorare il sito. Parte solo se accetti: se rifiuti, il sito funziona allo stesso modo e non viene installato nulla.
+              Puoi cambiare idea in qualsiasi momento da «Gestisci cookie» in fondo alla pagina.{' '}
+              <a href={href('/cookie')} class="font-semibold text-blue-700 dark:text-blue-400 underline">Maggiori informazioni</a>
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                data-consenso="si"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold border-2 border-blue-700 bg-blue-700 text-white hover:bg-blue-800 hover:border-blue-800 transition-colors"
+              >
+                Accetta
+              </button>
+              <button
+                type="button"
+                data-consenso="no"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold border-2 border-slate-700 dark:border-slate-300 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                Rifiuta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script is:inline define:vars={{ gaId: GA_ID }}>
+        (function () {
+          var CHIAVE = 'up-consenso';
+          var SEI_MESI = 180 * 24 * 60 * 60 * 1000; // il consenso va richiesto di nuovo dopo 6 mesi
+          var banner = document.getElementById('cookie-banner');
+
+          function leggi() {
+            try {
+              var c = JSON.parse(localStorage.getItem(CHIAVE));
+              if (c && Date.now() - c.ts < SEI_MESI) return c.analytics === true ? 'si' : 'no';
+            } catch (e) {}
+            return null;
+          }
+
+          function salva(analytics) {
+            try {
+              localStorage.setItem(CHIAVE, JSON.stringify({ analytics: analytics, ts: Date.now() }));
+            } catch (e) {}
+          }
+
+          function carica() {
+            if (window.__gaCaricato) return;
+            window.__gaCaricato = true;
+            window['ga-disable-' + gaId] = false;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            gtag('js', new Date());
+            // Niente segnali pubblicitari; cookie con durata di 13 mesi (come scritto nella cookie policy).
+            gtag('config', gaId, {
+              allow_google_signals: false,
+              allow_ad_personalization_signals: false,
+              cookie_expires: 34128000,
+            });
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+            document.head.appendChild(s);
+          }
+
+          function cancella() {
+            window['ga-disable-' + gaId] = true;
+            var parti = location.hostname.split('.');
+            document.cookie.split(';').forEach(function (voce) {
+              var nome = voce.split('=')[0].trim();
+              if (nome !== '_ga' && nome.indexOf('_ga_') !== 0 && nome !== '_gid' && nome.indexOf('_gat') !== 0) return;
+              var scaduto = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+              document.cookie = scaduto;
+              for (var i = 0; i < parti.length - 1; i++) {
+                var dominio = parti.slice(i).join('.');
+                document.cookie = scaduto + '; domain=' + dominio;
+                document.cookie = scaduto + '; domain=.' + dominio;
+              }
+            });
+          }
+
+          function mostra(aperto) {
+            banner.classList.toggle('hidden', !aperto);
+            if (aperto) banner.focus();
+          }
+
+          function scegli(si) {
+            salva(si);
+            mostra(false);
+            if (si) carica();
+            else cancella();
+          }
+
+          banner.querySelectorAll('[data-consenso]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              scegli(b.dataset.consenso === 'si');
+            });
+          });
+
+          // Pulsanti "Gestisci cookie" (footer e pagina cookie) riaprono il banner.
+          document.querySelectorAll('[data-gestisci-cookie]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              mostra(true);
+            });
+          });
+
+          var stato = leggi();
+          if (stato === 'si') carica();
+          else if (stato === null) mostra(true);
+        })();
+      </script>
+    </>
+  )
+}
