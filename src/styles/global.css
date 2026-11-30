@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* Tema scuro: attivo con la classe .dark su <html> (impostata da BaseLayout e dal pulsante nell'header). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f3ee; /* warm paper */
+  --foreground: #0f172a; /* slate-900 (dark text) */
+}
+
+html.dark {
+  --background: #293548; /* slate-800 (balanced medium slate bg) */
+  --foreground: #f8fafc; /* slate-50 (light text) */
+  color-scheme: dark; /* campi, barre di scorrimento e menu del browser in scuro */
+}
+
+
+/* ==========================================================================
+   Colore di accento secondo il tempo liturgico (data-season su <html>,
+   impostato da src/lib/tempoLiturgico.ts). Le utility blue-* di Tailwind
+   puntano a questa scala. Provalo con ?tempo=quaresima ecc.
+   ========================================================================== */
+:root { /* verde: tempo ordinario (default) */
+  --a-50: #eef6f0;
+  --a-100: #d9ebdd;
+  --a-200: #b4d6bd;
+  --a-300: #8fd0a4;
+  --a-400: #6fbf8a;
+  --a-500: #2f7d4c;
+  --a-600: #256a40;
+  --a-700: #1f5836;
+  --a-800: #1a462c;
+  --a-900: #153a25;
+  --a-950: #0d2517;
+}
+
+html[data-season="avvento"],
+html[data-season="quaresima"] { /* viola: Avvento e Quaresima */
+  --a-50: #f5f0fa;
+  --a-100: #e8def4;
+  --a-200: #d1bde8;
+  --a-300: #c9b2ee;
+  --a-400: #bda0e8;
+  --a-500: #8052c0;
+  --a-600: #6b3fa0;
+  --a-700: #583283;
+  --a-800: #46276a;
+  --a-900: #371f55;
+  --a-950: #231338;
+}
+
+html[data-season="natale"],
+html[data-season="pasqua"] { /* bianco e oro: Natale e Pasqua */
+  --a-50: #fbf6e8;
+  --a-100: #f5e9c4;
+  --a-200: #ebd48c;
+  --a-300: #eed38a;
+  --a-400: #e8c565;
+  --a-500: #a87a0c;
+  --a-600: #8f6508;
+  --a-700: #735106;
+  --a-800: #5a3f06;
+  --a-900: #3d2c07;
+  --a-950: #2a1d04;
+}
+
+html[data-season="pentecoste"] { /* rosso: Pentecoste */
+  --a-50: #fdf0ef;
+  --a-100: #fadcd9;
+  --a-200: #f3b5ae;
+  --a-300: #f7bab3;
+  --a-400: #f4a199;
+  --a-500: #c93c30;
+  --a-600: #b0281f;
+  --a-700: #8f1f18;
+  --a-800: #741a15;
+  --a-900: #5c1511;
+  --a-950: #3a0c09;
+}
+
+@theme inline {
+  --color-blue-50: var(--a-50);
+  --color-blue-100: var(--a-100);
+  --color-blue-200: var(--a-200);
+  --color-blue-300: var(--a-300);
+  --color-blue-400: var(--a-400);
+  --color-blue-500: var(--a-500);
+  --color-blue-600: var(--a-600);
+  --color-blue-700: var(--a-700);
+  --color-blue-800: var(--a-800);
+  --color-blue-900: var(--a-900);
+  --color-blue-950: var(--a-950);
+
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+
+  /* Overriding Tailwind's slate colors to fit the balanced Steel Slate theme */
+  --color-slate-50: #f6f3ee;   /* warm paper background in light mode */
+  --color-slate-100: #ece7de;  /* secondary bg/light border in light mode */
+  --color-slate-200: #d9d2c5;  /* standard border color */
+  --color-slate-500: #596576;  /* secondary text, >=4.5:1 on paper */
+  --color-slate-700: #3b495c;  /* softer slate-700 */
+  --color-slate-800: #293548;  /* softer slate-800 */
+  --color-slate-900: #384459;  /* soft dark card bg (slate-700 equivalent) */
+  --color-slate-950: #293548;  /* soft dark body bg (slate-800 equivalent) */
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* spazio per l'header fisso quando si salta a un'ancora */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+
+/* ==========================================================================
+   Accessibility: Reading Mode (Soft Cream Sfondo)
+   ========================================================================== */
+html.reading-mode {
+  --background: #fbf0e3 !important; /* Sepia/Cream light background */
+  --foreground: #2d241e !important; /* Sepia dark text */
+}
+
+html.reading-mode body {
+  background-color: #fbf0e3 !important;
+  color: #2d241e !important;
+}
+
+html.reading-mode .bg-white, 
+html.reading-mode .bg-slate-50, 
+html.reading-mode .bg-slate-100 {
+  background-color: #fcf6ee !important;
+  color: #2d241e !important;
+  border-color: #e6dcd3 !important;
+}
+
+html.reading-mode .text-slate-800,
+html.reading-mode .text-slate-700,
+html.reading-mode .text-slate-600 {
+  color: #3d322a !important;
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast Mode (Nero su Bianco / Contrasto Elevato)
+   ========================================================================== */
+html.high-contrast {
+  --background: #000000 !important;
+  --foreground: #ffffff !important;
+}
+
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+}
+
+html.high-contrast a, 
+html.high-contrast button {
+  text-decoration: underline !important;
+  color: #ffff00 !important; /* Bright Yellow links */
+}
+
+html.high-contrast a:hover, 
+html.high-contrast button:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.high-contrast .bg-white,
+html.high-contrast .bg-slate-50,
+html.high-contrast .bg-slate-100,
+html.high-contrast .bg-slate-900,
+html.high-contrast .bg-slate-950,
+html.high-contrast .bg-slate-50\/50,
+html.high-contrast .bg-slate-950\/40,
+html.high-contrast .bg-blue-50,
+html.high-contrast .bg-blue-600 {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.high-contrast .border, 
+html.high-contrast .border-slate-200, 
+html.high-contrast .border-slate-800,
+html.high-contrast .border-slate-200\/60,
+html.high-contrast .border-slate-800\/80 {
+  border-color: #ffffff !important;
+  border-width: 2px !important;
+}
+
+html.high-contrast .text-slate-800,
+html.high-contrast .text-slate-700,
+html.high-contrast .text-slate-600,
+
+html.high-contrast .text-slate-500,
+html.high-contrast .text-slate-400,
+html.high-contrast .text-blue-600,
+html.high-contrast .text-blue-800 {
+  color: #ffffff !important;
+}
+
+html.high-contrast .bg-blue-100,
+html.high-contrast .text-blue-800 {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
