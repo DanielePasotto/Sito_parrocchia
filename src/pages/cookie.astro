@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ente from '../data/ente.json';
+import { analyticsAttivo } from '../lib/analytics';
+import { href } from '../lib/url';
+
+const AGGIORNAMENTO = '30 novembre 2026';
+const classeTitolo = 'font-bold text-lg text-slate-800 dark:text-white mt-6';
+const classeLink = 'font-semibold text-blue-700 dark:text-blue-400 underline';
+---
+
+<BaseLayout
+  title="Cookie Policy - Unità Pastorale Zeviana"
+  description="Quali cookie usa il sito dell'Unità Pastorale Zeviana e come gestire il consenso."
+>
+  <div class="py-12 bg-slate-50 dark:bg-slate-950/40 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold font-serif text-slate-900 dark:text-white">Cookie Policy</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Ultimo aggiornamento: {AGGIORNAMENTO}.</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          I cookie sono piccoli file di testo che un sito salva nel tuo browser. Questa pagina spiega quali ne usa il sito dell'{ente.nome}. Il titolare del trattamento è indicato nell'<a href={href('/privacy')} class={classeLink}>Informativa sulla Privacy</a>.
+        </p>
+
+        <h2 class={classeTitolo}>Cookie e strumenti tecnici</h2>
+        <p>
+          Il sito non imposta cookie tecnici. Usa solo la memoria locale del browser (<em>localStorage</em>) per ricordare le tue scelte e non le invia a nessuno:
+        </p>
+        <ul class="space-y-2 list-disc pl-5">
+          <li><strong>up-a11y</strong>: la dimensione del testo e le modalità di accessibilità che scegli.</li>
+          <li><strong>up-tema</strong>: la scelta tra tema chiaro e scuro.</li>
+          {analyticsAttivo && <li><strong>up-consenso</strong>: la tua scelta sui cookie statistici e la data in cui l'hai fatta.</li>}
+        </ul>
+        <p>Questi strumenti servono a erogare quello che chiedi e non richiedono il tuo consenso.</p>
+
+        {
+          analyticsAttivo ? (
+            <>
+              <h2 class={classeTitolo}>Cookie statistici (Google Analytics)</h2>
+              <p>
+                Con il tuo consenso usiamo Google Analytics 4, un servizio di Google Ireland Limited, per ottenere statistiche sull'uso del sito: pagine visitate, durata delle visite, tipo di dispositivo. Non usiamo i dati per profilarti o per la pubblicità: i segnali pubblicitari e la personalizzazione degli annunci sono disattivati. Gli indirizzi IP non sono registrati da Google Analytics 4.
+              </p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border border-slate-200 dark:border-slate-700">
+                  <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                    <tr>
+                      <th class="p-3 font-bold">Cookie</th>
+                      <th class="p-3 font-bold">Scopo</th>
+                      <th class="p-3 font-bold">Durata</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                    <tr>
+                      <td class="p-3 font-mono text-xs">_ga</td>
+                      <td class="p-3">Distingue i visitatori in modo anonimo per le statistiche.</td>
+                      <td class="p-3">13 mesi</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-mono text-xs">_ga_&lt;ID&gt;</td>
+                      <td class="p-3">Mantiene lo stato della sessione di visita.</td>
+                      <td class="p-3">13 mesi</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Questi cookie vengono installati solo dopo che premi «Accetta» nel banner. Dopo 6 mesi ti chiederemo di nuovo la scelta.
+              </p>
+
+              <h2 class={classeTitolo}>Gestire o revocare il consenso</h2>
+              <p>Puoi cambiare idea in qualsiasi momento: se revochi, i cookie statistici già installati vengono cancellati.</p>
+              <p>
+                <button
+                  type="button"
+                  data-gestisci-cookie
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold border-2 border-blue-700 bg-blue-700 text-white hover:bg-blue-800 hover:border-blue-800 transition-colors"
+                >
+                  Gestisci cookie
+                </button>
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 class={classeTitolo}>Cookie statistici, di profilazione e di terze parti</h2>
+              <p>Il sito non utilizza cookie statistici, di profilazione o di terze parti, e non carica contenuti da servizi esterni.</p>
+            </>
+          )
+        }
+
+        <h2 class={classeTitolo}>Come cancellare i cookie dal browser</h2>
+        <p>Puoi anche bloccare o cancellare i cookie dalle impostazioni del browser:</p>
+        <ul class="space-y-1 list-disc pl-5">
+          <li><a class={classeLink} target="_blank" rel="noopener noreferrer" href="https://support.google.com/chrome/answer/95647">Google Chrome</a></li>
+          <li><a class={classeLink} target="_blank" rel="noopener noreferrer" href="https://support.mozilla.org/it/kb/Gestione%20dei%20cookie">Mozilla Firefox</a></li>
+          <li><a class={classeLink} target="_blank" rel="noopener noreferrer" href="https://support.apple.com/it-it/guide/safari/sfri11471/mac">Safari</a></li>
+          <li><a class={classeLink} target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09">Microsoft Edge</a></li>
+        </ul>
+
+        <h2 class={classeTitolo}>Contatti</h2>
+        <p>Per domande su questa pagina scrivi a <a href={`mailto:${ente.email}`} class={classeLink}>{ente.email}</a>.</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

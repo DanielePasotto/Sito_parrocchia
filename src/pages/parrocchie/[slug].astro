@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { Phone, Mail, MapPin, Clock, ArrowLeft, User, CircleCheck } from '@lucide/astro';
+import parrocchie from '../../data/parrocchie.json';
+import messe from '../../data/messe.json';
+import { avvisi } from '../../lib/avvisi';
+import { href } from '../../lib/url';
+import { immagine } from '../../lib/immagini';
+
+export function getStaticPaths() {
+  return parrocchie.map((parish) => ({ params: { slug: parish.slug }, props: { parish } }));
+}
+
+const { parish } = Astro.props;
+const slug = parish.slug;
+
+// Messe di questa parrocchia: prima festive, poi prefestive, poi feriali; dentro ogni tipo per orario.
+const ordineTipo: Record<string, number> = { Festivo: 1, Prefestivo: 2, Feriale: 3 };
+const localMesse = messe
+  .filter((m) => m.parrocchia === slug)
+  .sort((a, b) => (ordineTipo[a.tipo] ?? 99) - (ordineTipo[b.tipo] ?? 99) || a.ora.localeCompare(b.ora));
+
+const localAvvisi = avvisi.filter((a) => a.parrocchie.includes(slug));
+---
+
+<BaseLayout title={`La Parrocchia di ${parish.nome.split(" - ")[0]} - Unità Pastorale Zeviana`} description={parish.descrizione}>
+    <div class="py-10 bg-slate-50 dark:bg-slate-950/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        {/* Back navigation */}
+        <a
+          href={href("/parrocchie")}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+        >
+          <ArrowLeft class="w-4 h-4" /> Torna a tutte le Parrocchie
+        </a>
+
+        {/* Jumbotron Title Header */}
+        <div class="bg-blue-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden min-h-[260px] flex items-center">
+          {/* Background image if present */}
+          {parish.immagine && (
+            <div class="absolute inset-0 z-0 select-none pointer-events-none">
+              <Image src={immagine(parish.immagine)} alt={`Facciata della Chiesa di ${parish.nome}`} widths={[480, 800, 1200]} sizes="(max-width: 1200px) 100vw, 1152px" class="absolute inset-0 w-full h-full object-cover opacity-50 object-center" />
+              <div class="absolute inset-0 bg-blue-950/80" />
+            </div>
+          )}
+          <div class="relative z-10 space-y-4 max-w-3xl">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold font-serif tracking-tight leading-tight">
+              La Parrocchia di {parish.nome.split(" - ")[0]}
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              {parish.descrizione}
+            </p>
+          </div>
+        </div>
+
+        {/* Main Content Layout */}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          
+          {/* Left / Main Column (2/3 width on large screens) */}
+          <div class="lg:col-span-2 space-y-8">
+            {/* History Section */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white font-serif border-b border-slate-100 dark:border-slate-800 pb-2">
+                La Nostra Storia
+              </h2>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                {parish.storia}
+              </p>
+            </div>
+
+            {/* Local Announcements */}
+            <div class="space-y-4">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white font-serif border-b border-slate-200 dark:border-slate-800 pb-2">
+                Avvisi ed Eventi di {parish.nome.split(" - ")[0]}
+              </h2>
+
+              {localAvvisi.length > 0 ? (
+                <div class="space-y-4">
+                  {localAvvisi.map((avviso) => (
+                    <div
+                     
+                      class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-xl p-5 shadow-sm space-y-3"
+                    >
+                      <div class="flex justify-between items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
+                          {avviso.categoria}
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">
+                          {new Date(avviso.data).toLocaleDateString("it-IT", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })}
+                        </span>
+                      </div>
+                      <h3 class="text-base font-bold text-slate-950 dark:text-white">
+                        {avviso.titolo}
+                      </h3>
+                      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {avviso.riassunto}
+                      </p>
+                      <div class="pt-2 flex justify-between items-center text-xs">
+                        {avviso.pdfUrl ? (
+                          <a
+                            href={href(avviso.pdfUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-bold text-red-600 dark:text-red-400 hover:underline"
+                          >
+                            Scarica PDF allegato
+                          </a>
+                        ) : (
+                          <span class="text-slate-500 dark:text-slate-400 italic">Nessun file</span>
+                        )}
+                        <a
+                          href={href(`/avvisi#${avviso.id}`)}
+                          class="font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                        >
+                          Leggi di più
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="text-center py-8 bg-white dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    Nessun avviso specifico pubblicato per questa parrocchia.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Parish Activities */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white font-serif border-b border-slate-100 dark:border-slate-800 pb-2">
+                Gruppi e Attività
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {parish.attivita.map((act) => (
+                  <div class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                    <CircleCheck class="w-4 h-4 text-green-500 flex-shrink-0" />
+                    <span class="font-semibold">{act}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right / Sidebar Column (1/3 width) */}
+          <div class="space-y-6">
+            
+            {/* Mass Schedules Card */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-md space-y-4">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                <Clock class="w-5 h-5 text-blue-600" />
+                Celebrazioni Locali
+              </h3>
+              {localMesse.length > 0 ? (
+                <div class="space-y-3">
+                  {localMesse.map((m) => (
+                    <div
+                     
+                      class="p-3 bg-slate-50 dark:bg-slate-950/40 rounded-xl border border-slate-100 dark:border-slate-800"
+                    >
+                      <div class="flex justify-between items-baseline">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          {m.tipo} - {m.giorno}
+                        </span>
+                      </div>
+                      <div class="text-xl font-bold text-slate-900 dark:text-white my-0.5">
+                        {m.ora}
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">
+                        {m.luogo}
+                      </div>
+                      {m.note && (
+                        <div class="text-xs text-slate-500 dark:text-slate-400 italic mt-1 border-t border-slate-200/50 dark:border-slate-800/50 pt-1">
+                          {m.note}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p class="text-xs text-slate-500 dark:text-slate-400 italic text-center py-4">
+                  Nessun orario messe caricato.
+                </p>
+              )}
+            </div>
+
+            {/* Parish Administration Details */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-md space-y-4">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif border-b border-slate-100 dark:border-slate-800 pb-2">
+                Contatti e Canonica
+              </h3>
+              <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <div class="flex items-start gap-2.5">
+                  <User class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Sacerdote</span>
+                    <div class="space-y-0.5">
+                      {parish.sacerdote.map((sac) => (
+                        <span class="block font-semibold text-slate-800 dark:text-slate-200">{sac}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex items-start gap-2.5">
+                  <MapPin class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Indirizzo</span>
+                    <span class="font-medium text-slate-700 dark:text-slate-300">{parish.indirizzo}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <Phone class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Telefono</span>
+                    <div class="space-y-1">
+                      {parish.telefono.map((tel) => (
+                        <a href={`tel:${tel.replace(/\s+/g, "")}`} class="block font-medium hover:underline text-blue-600 dark:text-blue-400">
+                          {tel}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <Mail class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Email</span>
+                    <div class="space-y-1">
+                      {parish.email.map((email) => (
+                        <a href={`mailto:${email}`} class="block font-medium hover:underline text-blue-600 dark:text-blue-400 break-all">
+                          {email}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <Clock class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Orari Segreteria</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">{parish.segreteria || "Su appuntamento"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+</BaseLayout>

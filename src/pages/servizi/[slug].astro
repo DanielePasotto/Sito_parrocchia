@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { ArrowLeft, Clock, MapPin, Phone, Info, CircleCheck } from '@lucide/astro';
+import servizi from '../../data/servizi.json';
+import { href } from '../../lib/url';
+import { immagine } from '../../lib/immagini';
+
+export function getStaticPaths() {
+  return servizi.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout title={`${service.nome} - Unità Pastorale Zeviana`} description={service.descrizione}>
+    <div class="py-10 bg-slate-50 dark:bg-slate-950/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        
+        {/* Back navigation */}
+        <a
+          href={href("/servizi")}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+        >
+          <ArrowLeft class="w-4 h-4" /> Torna a tutti i Servizi
+        </a>
+
+        {/* Jumbotron Title Header */}
+        <div class="bg-blue-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden min-h-[260px] flex items-center">
+          {/* Background image if present */}
+          {service.immagine && (
+            <div class="absolute inset-0 z-0 select-none pointer-events-none">
+              <Image src={immagine(service.immagine)} alt={`Illustrazione del servizio: ${service.nome}`} widths={[480, 800, 1200]} sizes="(max-width: 1200px) 100vw, 1152px" class="absolute inset-0 w-full h-full object-cover opacity-40 object-center" />
+              <div class="absolute inset-0 bg-blue-950/90" />
+            </div>
+          )}
+          
+          <div class="relative z-10 space-y-4 max-w-3xl">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold font-serif tracking-tight leading-tight">
+              {service.nome}
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              {service.descrizione}
+            </p>
+          </div>
+        </div>
+
+        {/* Main Content Layout */}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          
+          {/* Left Column: Details & Support (2/3 width) */}
+          <div class="lg:col-span-2 space-y-6">
+            
+            {/* Extended Details */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white font-serif">
+                Descrizione del Servizio
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {service.dettagli}
+              </p>
+            </div>
+
+            {/* Support / Sostegno Section */}
+            {service.sostegno && (
+              <div class="bg-blue-800 text-white rounded-3xl p-6 sm:p-8 shadow-md flex gap-4 sm:gap-6 items-start">
+                <div class="p-3 bg-white/10 rounded-2xl shrink-0">
+                  <Info class="w-6 h-6 text-blue-200" />
+                </div>
+                <div class="space-y-2">
+                  <h3 class="text-lg font-bold">Come Collaborare o Chiedere Supporto</h3>
+                  <p class="text-sm text-blue-100 leading-relaxed">
+                    {service.sostegno}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Info & Schedules Sidebar (1/3 width) */}
+          <div class="space-y-6">
+            
+            {/* Sidebar Cards */}
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-md space-y-5">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white font-serif border-b border-slate-100 dark:border-slate-800 pb-2">
+                Informazioni Pratiche
+              </h3>
+
+              <div class="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                {/* Schedules */}
+                {service.orari && service.orari.length > 0 && (
+                  <div class="flex items-start gap-2.5">
+                    <Clock class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                    <div class="space-y-2">
+                      <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Orari e Aperture</span>
+                      {service.orari.map((ora) => (
+                        <div class="space-y-0.5">
+                          <strong class="block text-slate-800 dark:text-slate-200 text-xs sm:text-sm">{ora.titolo}</strong>
+                          <span class="text-slate-600 dark:text-slate-400 text-xs leading-normal">{ora.valore}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Address */}
+                <div class="flex items-start gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <MapPin class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                  <div>
+                    <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Sede ed Ubicazione</span>
+                    <span class="font-medium text-slate-700 dark:text-slate-300 leading-normal">{service.indirizzo}</span>
+                  </div>
+                </div>
+
+                {/* Telephone */}
+                {service.telefono && (
+                  <div class="flex items-start gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <Phone class="w-4.5 h-4.5 text-blue-500 shrink-0 mt-0.5" />
+                    <div>
+                      <span class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Contatto Telefonico</span>
+                      <a
+                        href={`tel:${service.telefono.replace(/\s+/g, "")}`}
+                        class="font-medium hover:underline text-blue-600 dark:text-blue-400"
+                      >
+                        {service.telefono}
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Quick reassurance card */}
+            <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-md relative overflow-hidden flex flex-col justify-between">
+              <div class="relative z-10 space-y-3">
+                <div class="flex items-center gap-2 text-blue-400">
+                  <CircleCheck class="w-5 h-5 shrink-0" />
+                  <span class="text-xs font-bold uppercase tracking-wider block">Servizio Attivo</span>
+                </div>
+                <p class="text-xs text-slate-350 leading-relaxed">
+                  Tutti i servizi dell&apos;Unità Pastorale Zeviana sono coordinati in collaborazione con la Diocesi di Verona per garantire la massima trasparenza e vicinanza alla cittadinanza.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</BaseLayout>

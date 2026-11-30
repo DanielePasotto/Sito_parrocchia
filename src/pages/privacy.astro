@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ente from '../data/ente.json';
+import { analyticsAttivo } from '../lib/analytics';
+import { href } from '../lib/url';
+
+const AGGIORNAMENTO = '30 novembre 2026';
+const classeTitolo = 'font-bold text-lg text-slate-800 dark:text-white mt-6';
+const classeLink = 'font-semibold text-blue-700 dark:text-blue-400 underline';
+---
+
+<BaseLayout
+  title="Informativa sulla Privacy - Unità Pastorale Zeviana"
+  description="Informativa sul trattamento dei dati personali ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR)."
+>
+  <div class="py-12 bg-slate-50 dark:bg-slate-950/40 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold font-serif text-slate-900 dark:text-white">Informativa sulla Privacy e sul Trattamento dei Dati</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          Ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: {AGGIORNAMENTO}.
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p>
+          Questa informativa spiega come l'<strong>{ente.nome}</strong> (le parrocchie di Zevio, Perzacco, Volon, Santa Maria di Zevio, Bosco di Zevio e Palù) tratta i dati personali di chi visita questo sito e di chi si rivolge alle nostre comunità, nel rispetto del GDPR, del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003) e del Decreto generale della Conferenza Episcopale Italiana sul trattamento dei dati personali nell'attività della Chiesa cattolica.
+        </p>
+
+        <h2 class={classeTitolo}>1. Titolare del trattamento</h2>
+        <p>
+          Titolare del trattamento è l'<strong>{ente.nome}</strong>, con sede in {ente.indirizzo}, rappresentata dal parroco pro tempore <strong>{ente.parroco}</strong>.
+        </p>
+        <p>
+          Per qualsiasi richiesta sui tuoi dati puoi scrivere a <a href={`mailto:${ente.email}`} class={classeLink}>{ente.email}</a> o presentarti presso la segreteria all'indirizzo indicato. Non è stato nominato un Responsabile della protezione dei dati (DPO), non essendo obbligatorio per questo tipo di ente.
+        </p>
+
+        <h2 class={classeTitolo}>2. Quali dati trattiamo, perché e su quale base</h2>
+        <ul class="space-y-3 list-disc pl-5">
+          <li>
+            <strong>Navigazione sul sito.</strong> Il sito è ospitato da GitHub (servizio GitHub Pages), che registra per ragioni tecniche e di sicurezza dati come l'indirizzo IP, la data e l'ora, le pagine richieste e il tipo di dispositivo. Noi non abbiamo accesso a questi dati in forma individuale.
+            <em>Base giuridica:</em> legittimo interesse a far funzionare e proteggere il sito (art. 6.1.f GDPR).
+          </li>
+          <li>
+            <strong>Messaggi alla segreteria.</strong> Il modulo nella pagina <a href={href('/contatti')} class={classeLink}>Contatti</a> non invia dati a un server: prepara un'email che parte dal tuo programma di posta verso {ente.email}. I dati che scrivi (nome, email, messaggio) sono quindi trattati solo quando la segreteria riceve l'email, per rispondere alla tua richiesta.
+            <em>Base giuridica:</em> richiesta dell'interessato (art. 6.1.b) e legittimo interesse a rispondere (art. 6.1.f).
+          </li>
+          <li>
+            <strong>Moduli di iscrizione e richieste (catechismo, GREST, battesimo, uso degli spazi).</strong> I moduli scaricabili dal sito sono compilati e consegnati alla segreteria. Possono contenere dati anagrafici, recapiti, dati di minori e dati che rivelano l'appartenenza religiosa (categorie particolari, art. 9 GDPR). Per i minori il modulo è firmato da chi esercita la responsabilità genitoriale.
+            <em>Base giuridica:</em> esecuzione della richiesta di iscrizione (art. 6.1.b); per i dati particolari, il trattamento effettuato da un ente religioso nei confronti di chi ha contatti regolari con esso, senza comunicazione all'esterno senza consenso (art. 9.2.d). Foto e video di attività, se previsti, solo con specifico consenso (art. 6.1.a).
+          </li>
+          <li>
+            <strong>Preferenze di accessibilità e tema.</strong> La dimensione del testo, le modalità a contrasto elevato o lettura facilitata e la scelta tra tema chiaro e scuro sono salvate solo nel tuo browser e non ci vengono mai trasmesse.
+          </li>
+          {
+            analyticsAttivo && (
+              <li>
+                <strong>Statistiche di utilizzo (Google Analytics).</strong> Se accetti i cookie statistici, Google Analytics raccoglie in forma aggregata dati sulle pagine visitate, il tempo di permanenza e il tipo di dispositivo, tramite identificativi memorizzati nel tuo browser. Dettagli nella <a href={href('/cookie')} class={classeLink}>Cookie Policy</a>.
+                <em>Base giuridica:</em> il tuo consenso (art. 6.1.a GDPR e art. 122 del Codice privacy), che puoi revocare in ogni momento.
+              </li>
+            )
+          }
+        </ul>
+        <p>Il conferimento dei dati è facoltativo, ma senza i dati necessari non possiamo rispondere alle richieste o accettare le iscrizioni.</p>
+
+        <h2 class={classeTitolo}>3. A chi possono essere comunicati i dati</h2>
+        <ul class="space-y-2 list-disc pl-5">
+          <li>Sacerdoti, catechisti, animatori e volontari autorizzati e istruiti, limitatamente a quanto serve per la loro attività.</li>
+          <li>Fornitori di servizi tecnici che agiscono per nostro conto: GitHub, Inc. / Microsoft (hosting del sito) e il fornitore del servizio di posta elettronica della segreteria{analyticsAttivo && ', oltre a Google Ireland Limited per le statistiche (solo con il tuo consenso)'}.</li>
+          <li>Autorità pubbliche, quando la legge lo impone. La Diocesi di Verona solo per finalità proprie dell'attività pastorale e nei limiti consentiti dalla normativa.</li>
+        </ul>
+        <p>I dati non sono diffusi e non sono venduti.</p>
+
+        <h2 class={classeTitolo}>4. Trasferimenti fuori dall'Unione Europea</h2>
+        <p>
+          GitHub{analyticsAttivo && ' e Google'} hanno sede negli Stati Uniti. Il trasferimento avviene sulla base di una decisione di adeguatezza della Commissione europea (EU-US Data Privacy Framework) o, in mancanza, delle clausole contrattuali standard approvate dalla Commissione.
+        </p>
+
+        <h2 class={classeTitolo}>5. Per quanto tempo conserviamo i dati</h2>
+        <ul class="space-y-2 list-disc pl-5">
+          <li><strong>Email e messaggi:</strong> per il tempo necessario a rispondere e a gestire la richiesta, poi cancellati.</li>
+          <li><strong>Moduli di iscrizione:</strong> per la durata del percorso o dell'attività e per il tempo strettamente necessario alla gestione amministrativa, poi distrutti.</li>
+          <li><strong>Registri sacramentali</strong> (battesimi, cresime, matrimoni): conservati senza limiti di tempo, come previsto dal diritto canonico.</li>
+          <li><strong>Log di navigazione:</strong> secondo i tempi stabiliti da GitHub.</li>
+          {analyticsAttivo && <li><strong>Cookie statistici:</strong> 13 mesi, salvo revoca prima.</li>}
+        </ul>
+
+        <h2 class={classeTitolo}>6. I tuoi diritti</h2>
+        <p>
+          Puoi chiedere in ogni momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità dei dati e opporti al trattamento (artt. 15-22 GDPR). Dove il trattamento si basa sul consenso puoi revocarlo quando vuoi, senza effetto sul trattamento già fatto. Alcuni diritti, come la cancellazione, hanno i limiti previsti per i registri sacramentali dalla normativa canonica e dal decreto generale CEI.
+        </p>
+        <p>
+          Per esercitarli scrivi a <a href={`mailto:${ente.email}`} class={classeLink}>{ente.email}</a>. Se ritieni che i tuoi dati siano trattati in modo non corretto hai il diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class={classeLink}>Garante per la protezione dei dati personali</a>.
+        </p>
+
+        <h2 class={classeTitolo}>7. Cookie</h2>
+        <p>
+          {
+            analyticsAttivo
+              ? 'Il sito usa cookie statistici solo se li accetti. Non usa cookie di profilazione o pubblicitari.'
+              : 'Il sito non usa cookie né altri strumenti di tracciamento.'
+          }
+          Maggiori informazioni nella <a href={href('/cookie')} class={classeLink}>Cookie Policy</a>.
+        </p>
+
+        <h2 class={classeTitolo}>8. Modifiche a questa informativa</h2>
+        <p>
+          Possiamo aggiornare questa informativa, ad esempio se cambiano i servizi del sito. La data in alto indica l'ultima versione.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

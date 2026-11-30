@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import MassTimesWidget from '../components/MassTimesWidget.astro';
+import { ArrowRight, FileText, Calendar, Heart } from '@lucide/astro';
+import { avvisi } from '../lib/avvisi';
+import { href } from '../lib/url';
+
+const spotlightAvvisi = avvisi.filter((a) => a.evidenza).slice(0, 3);
+---
+
+<BaseLayout title="Unità Pastorale Zeviana - Orari Messe, Avvisi e Comunità">
+    <div class="space-y-12 pb-16">
+      {/* Split-Hero Section */}
+      <section class="grid grid-cols-1 md:grid-cols-12 min-h-[500px] bg-slate-900 overflow-hidden border-b border-slate-800">
+        {/* Left Column - Text Content */}
+        <div class="md:col-span-7 flex flex-col justify-center p-8 sm:p-12 md:p-16 space-y-6 bg-blue-900 text-white">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-serif tracking-tight leading-[1.05] text-balance">
+            Unità Pastorale Zeviana
+          </h1>
+
+          <p class="max-w-2xl text-sm sm:text-base md:text-lg text-blue-100 leading-relaxed">
+            Benvenuti nella casa comune delle parrocchie di <span class="text-white font-bold">Zevio</span>, <span class="text-white font-bold">Perzacco</span>, <span class="text-white font-bold">Volon</span>, <span class="text-white font-bold">Santa Maria</span>, <span class="text-white font-bold">Bosco</span> e <span class="text-white font-bold">Palù</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-4">
+            <a
+              href="#orari-messe"
+              class="px-6 py-3.5 bg-white text-blue-950 hover:bg-blue-50 rounded-xl text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
+            >
+              Orari Messe <ArrowRight class="w-5 h-5" />
+            </a>
+            <a
+              href={href("/avvisi")}
+              class="px-6 py-3.5 text-white border border-white/40 hover:bg-white/10 rounded-xl text-sm sm:text-base font-bold transition-colors flex items-center gap-2"
+            >
+              Avvisi Recenti
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column - Image Carousel */}
+        <div class="md:col-span-5 relative h-full min-h-[380px] md:min-h-full">
+          <HeroCarousel />
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+
+        {/* Mass Times Widget */}
+        <section id="orari-messe" class="scroll-mt-24">
+          <MassTimesWidget />
+        </section>
+
+        {/* Spotlight Announcements */}
+        <section class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 font-serif flex items-center gap-2">
+                <Calendar class="w-6 h-6 text-blue-600" />
+                In Evidenza
+              </h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Le notizie, gli avvisi importanti e gli appuntamenti della settimana da non perdere.
+              </p>
+            </div>
+            <a
+              href={href("/avvisi")}
+              class="text-sm font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 flex items-center gap-1 shrink-0"
+            >
+              Archivio Completo <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {spotlightAvvisi.map((a) => (
+              <div
+               
+                class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex justify-between items-center gap-2 mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
+                      {a.categoria}
+                    </span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                      {new Date(a.data).toLocaleDateString("it-IT", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-950 dark:text-white line-clamp-2 leading-snug">
+                    {a.titolo}
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed mt-2.5">
+                    {a.riassunto}
+                  </p>
+                </div>
+                <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  {a.pdfUrl ? (
+                    <a
+                      href={href(a.pdfUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline flex items-center gap-1"
+                    >
+                      <FileText class="w-4 h-4" /> Scarica PDF
+                    </a>
+                  ) : (
+                    <span class="text-xs text-slate-500 dark:text-slate-400 italic">Solo notizia</span>
+                  )}
+                  <a
+                    href={href(`/avvisi#${a.id}`)}
+                    class="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                  >
+                    Leggi tutto
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Informative block: Caritas & NOI Club */}
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-blue-800 text-white rounded-3xl p-8 sm:p-12">
+          <div class="space-y-4">
+            <h2 class="text-3xl font-bold font-serif">
+              Servizio e Carità
+            </h2>
+            <p class="text-blue-100 leading-relaxed text-sm sm:text-base">
+              La nostra Unità Pastorale gestisce in modo integrato il centro <strong>Caritas Unitario &apos;Francesco Perez&apos;</strong>. Sosteniamo le famiglie del territorio in difficoltà economica e alimentare. 
+            </p>
+            <div class="pt-2">
+              <a
+                href={href("/servizi/caritas")}
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-blue-950 font-bold rounded-xl text-sm hover:bg-blue-50 transition-colors"
+              >
+                Scopri la Caritas <ArrowRight class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-4 md:border-l md:border-white/10 md:pl-8">
+            <h2 class="text-3xl font-bold font-serif flex items-center gap-2">
+              <Heart class="w-7 h-7 text-red-300 fill-red-300" />
+              Attività NOI
+            </h2>
+            <p class="text-blue-100 leading-relaxed text-sm sm:text-base">
+              I nostri circoli parrocchiali aderenti al <strong>NOI Associazione</strong> offrono spazi di incontro, bar comunitario, giochi e campi sportivi per i giovani, percorsi formativi per animatori ed eventi culturali per tutte le età.
+            </p>
+            <div class="pt-2">
+              <a
+                href={href("/attivita")}
+                class="inline-flex items-center gap-2 px-5 py-2.5 text-white border border-white/40 hover:bg-white/10 font-bold rounded-xl text-sm transition-colors"
+              >
+                Vedi Attività <ArrowRight class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+</BaseLayout>
