@@ -2,6 +2,11 @@
 
 Sito statico fatto con [Astro](https://astro.build) e Tailwind CSS 4. Le sei parrocchie (Zevio, Perzacco, Volon, Santa Maria, Bosco, Palù) condividono orari delle messe, avvisi, attività, servizi e modulistica.
 
+## Collegamenti
+
+- **Il sito**: https://danielepasotto.github.io/Sito_parrocchia/
+- **Modificare i contenuti** (avvisi, messe, moduli, contatti) senza toccare il codice: [Pages CMS](https://app.pagescms.org), accedendo e scegliendo il progetto `Sito_parrocchia`. Le istruzioni per chi scrive sono in [docs/GUIDA-EDITOR.md](docs/GUIDA-EDITOR.md); per attivarlo o invitare nuove persone vedi [docs/CMS-SETUP.md](docs/CMS-SETUP.md).
+
 ## Comandi
 
 Servono Node.js 22.23.4 o più recente e npm.
