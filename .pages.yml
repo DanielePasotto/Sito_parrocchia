@@ -1,0 +1,360 @@
+# Configurazione di Pages CMS (https://pagescms.org): l'editor a moduli per aggiornare il sito senza toccare il codice.
+# Ogni voce di "content" è un file JSON di src/data. Come usarlo: docs/GUIDA-EDITOR.md.
+# Ogni campo dei JSON è dichiarato qui (anche quelli nascosti) per non perdere dati al salvataggio.
+
+media:
+  - name: documents
+    label: Documenti PDF
+    input: public/documents
+    output: /documents
+    extensions: [pdf]
+    rename: safe
+
+content:
+  # ---------------------------------------------------------------- Avvisi
+  - name: avvisi
+    label: Avvisi
+    type: file
+    path: src/data/avvisi.json
+    list: true
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: data
+        label: Data di pubblicazione
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values: [Avvisi Settimanali, Eventi, Ragazzi, Caritas]
+      - name: parrocchie
+        label: Parrocchie interessate
+        description: Spunta le parrocchie in cui l'avviso deve comparire.
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: zevio, label: Zevio }
+            - { value: perzacco, label: Perzacco }
+            - { value: volon, label: Volon }
+            - { value: santa-maria-di-zevio, label: Santa Maria di Zevio }
+            - { value: bosco, label: Bosco di Zevio }
+            - { value: palu, label: Palù }
+      - name: riassunto
+        label: Riassunto breve
+        description: Una o due frasi, mostrate nella home.
+        type: text
+        required: true
+        options:
+          maxlength: 220
+      - name: contenuto
+        label: Testo completo
+        type: text
+        required: true
+      - name: autore
+        label: Pubblicato da
+        type: string
+        required: true
+      - name: pdfUrl
+        label: Allegato PDF (facoltativo)
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: evidenza
+        label: Mostra nella home, in "In evidenza"
+        type: boolean
+        default: false
+
+  # ---------------------------------------------------------------- Messe
+  - name: messe
+    label: Orari delle messe
+    type: file
+    path: src/data/messe.json
+    list: true
+    fields:
+      - name: parrocchia
+        label: Parrocchia
+        type: select
+        required: true
+        options:
+          values:
+            - { value: zevio, label: Zevio }
+            - { value: perzacco, label: Perzacco }
+            - { value: volon, label: Volon }
+            - { value: santa-maria-di-zevio, label: Santa Maria di Zevio }
+            - { value: bosco, label: Bosco di Zevio }
+            - { value: palu, label: Palù }
+      - name: tipo
+        label: Tipo di messa
+        description: Decide in quale colonna compare nella scheda.
+        type: select
+        required: true
+        options:
+          values:
+            - { value: Festivo, label: Festiva (domenica e solennità) }
+            - { value: Prefestivo, label: Prefestiva (sabato e vigilie) }
+            - { value: Feriale, label: Feriale (giorni della settimana) }
+      - name: giorno
+        label: Giorno
+        type: select
+        required: true
+        options:
+          values: [Domenica, Sabato, Lunedì - Venerdì, Lunedì, Martedì, Mercoledì, Giovedì, Venerdì, Martedì e Giovedì]
+      - name: ora
+        label: Ora
+        description: Nel formato 08:30 (due cifre per le ore e per i minuti).
+        type: string
+        required: true
+        pattern:
+          regex: '^([01]\d|2[0-3]):[0-5]\d$'
+          message: Scrivi l'ora come 08:30 oppure 18:00.
+      - name: luogo
+        label: Luogo
+        type: string
+        required: true
+      - name: note
+        label: Note (facoltativo)
+        type: string
+
+  # ---------------------------------------------------------------- Moduli
+  - name: moduli
+    label: Moduli da scaricare
+    type: file
+    path: src/data/moduli.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        hidden: true
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: categoria
+        label: Categoria
+        description: Per esempio Catechismo, GREST, Sacramenti, Sale e Spazi.
+        type: string
+        required: true
+      - name: descrizione
+        label: Descrizione
+        type: text
+        required: true
+      - name: url
+        label: File PDF
+        type: file
+        required: true
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: formato
+        type: string
+        default: PDF
+        hidden: true
+
+  # ---------------------------------------------------------------- Parrocchie
+  - name: parrocchie
+    label: Parrocchie
+    type: file
+    path: src/data/parrocchie.json
+    list: true
+    fields:
+      - name: slug
+        label: Identificativo (non modificare)
+        type: string
+        readonly: true
+      - name: nome
+        label: Nome
+        description: Nel formato «Zevio - San Pietro Apostolo» (comunità, trattino, patrono).
+        type: string
+        required: true
+      - name: descrizione
+        label: Descrizione breve
+        type: text
+        required: true
+      - name: storia
+        label: Storia
+        type: text
+        required: true
+      - name: sacerdote
+        label: Sacerdoti
+        description: Un sacerdote per riga, con il ruolo tra parentesi (es. Don Luca Mainente (Parroco)).
+        type: string
+        list: true
+        required: true
+      - name: indirizzo
+        label: Indirizzo
+        type: string
+        required: true
+      - name: telefono
+        label: Telefoni
+        type: string
+        list: true
+        required: true
+      - name: email
+        label: Email
+        type: string
+        list: true
+        required: true
+      - name: segreteria
+        label: Orari della segreteria (facoltativo)
+        description: Se vuoto il sito scrive «Su appuntamento».
+        type: string
+      - name: attivita
+        label: Gruppi e attività
+        type: string
+        list: true
+      - name: immagine
+        type: string
+        hidden: true
+
+  # ---------------------------------------------------------------- Servizi
+  - name: servizi
+    label: Servizi (Caritas, biblioteca, consiglio)
+    type: file
+    path: src/data/servizi.json
+    list: true
+    fields:
+      - name: slug
+        label: Identificativo (non modificare)
+        type: string
+        readonly: true
+      - name: nome
+        label: Nome
+        type: string
+        required: true
+      - name: categoria
+        label: Categoria
+        type: string
+        required: true
+      - name: descrizione
+        label: Descrizione breve
+        type: text
+        required: true
+      - name: dettagli
+        label: Descrizione completa
+        type: text
+        required: true
+      - name: sostegno
+        label: Come collaborare o chiedere supporto
+        type: text
+      - name: orari
+        label: Orari e aperture
+        type: object
+        list: true
+        fields:
+          - name: titolo
+            label: Attività
+            type: string
+            required: true
+          - name: valore
+            label: Quando
+            type: string
+            required: true
+      - name: indirizzo
+        label: Indirizzo
+        type: string
+        required: true
+      - name: telefono
+        label: Telefono
+        type: string
+      - name: icona
+        type: string
+        hidden: true
+      - name: colore
+        type: string
+        hidden: true
+      - name: immagine
+        type: string
+        hidden: true
+
+  # ---------------------------------------------------------------- Attività
+  - name: attivita
+    label: Attività e corsi
+    type: file
+    path: src/data/attivita.json
+    list: true
+    fields:
+      - name: id
+        label: Identificativo (non modificare)
+        type: string
+        readonly: true
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: icona
+        label: Icona
+        type: select
+        required: true
+        options:
+          values:
+            - { value: BookOpen, label: Libro }
+            - { value: Users, label: Gruppo di persone }
+            - { value: Heart, label: Cuore }
+            - { value: FaceSlightlySmiling, label: Sorriso }
+      - name: colore
+        label: Colore dell'icona
+        type: select
+        required: true
+        options:
+          values:
+            - { value: blu, label: Colore del tempo liturgico }
+            - { value: rosso, label: Rosso }
+            - { value: verde, label: Verde }
+      - name: descrizione
+        label: Descrizione
+        type: text
+        required: true
+      - name: dettagli
+        label: Informazioni pratiche
+        description: Un'informazione per riga.
+        type: string
+        list: true
+      - name: linkTesto
+        label: Testo del link
+        type: string
+        required: true
+      - name: linkHref
+        label: Indirizzo del link
+        description: Pagina interna, per esempio /contatti o /modulistica.
+        type: string
+        required: true
+
+  # ---------------------------------------------------------------- Ente
+  - name: ente
+    label: Dati dell'ente (nome, parroco, indirizzo)
+    type: file
+    path: src/data/ente.json
+    fields:
+      - name: nome
+        label: Nome dell'ente
+        type: string
+        required: true
+      - name: parroco
+        label: Parroco
+        description: Compare nell'informativa privacy.
+        type: string
+        required: true
+      - name: indirizzo
+        label: Indirizzo della sede
+        type: string
+        required: true
+      - name: email
+        label: Email della segreteria
+        type: string
+        required: true
+      - name: diocesi
+        label: Diocesi
+        type: string
+        required: true
