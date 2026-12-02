@@ -1,5 +1,5 @@
 ---
-import { Landmark, Mail, Phone, MapPin, Heart } from '@lucide/astro';
+import { Landmark, Mail, Phone, MapPin, Heart, Lock } from '@lucide/astro';
 import parrocchie from '../data/parrocchie.json';
 import { href } from '../lib/url';
 import { nomeBreve } from '../lib/testi';
@@ -105,6 +105,15 @@ const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4'
         <a href={href('/cookie')} class="hover:text-white transition-colors">Cookie Policy</a>
         {analyticsAttivo && <button type="button" data-gestisci-cookie class="hover:text-white transition-colors underline">Gestisci cookie</button>}
         <a href={href('/accessibilita')} class="hover:text-white transition-colors">Dichiarazione di Accessibilità</a>
+        <a
+          href={ente.editor}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Accesso per chi aggiorna il sito (si apre Pages CMS)"
+          class="inline-flex items-center gap-1 hover:text-white transition-colors"
+        >
+          <Lock class="w-3 h-3" /> Area riservata
+        </a>
       </div>
       <div class="flex items-center gap-1">
         <span>Realizzato con</span>

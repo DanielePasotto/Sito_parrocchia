@@ -358,3 +358,6 @@ content:
         label: Diocesi
         type: string
         required: true
+      - name: editor
+        type: string
+        hidden: true

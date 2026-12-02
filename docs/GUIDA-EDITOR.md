@@ -6,7 +6,7 @@ Non serve saper usare un computer in modo particolare né sapere nulla di progra
 
 1. La persona che gestisce il sito ti invia un'**email di invito**. Se non la trovi, controlla nella posta indesiderata (spam).
 2. Apri il link nell'email e accedi usando **lo stesso indirizzo email** a cui è arrivato l'invito.
-3. Ti si apre la pagina di modifica del sito. Sulla sinistra c'è l'elenco di quello che puoi aggiornare: **Avvisi**, **Orari delle messe**, **Moduli da scaricare**, **Parrocchie**, **Servizi**, **Attività e corsi**, **Dati dell'ente**.
+3. Ti si apre la pagina di modifica del sito. Le volte successive puoi arrivarci dal sito stesso: in fondo a ogni pagina c'è il link **Area riservata** (con il lucchetto), che apre l'editor. Sulla sinistra c'è l'elenco di quello che puoi aggiornare: **Avvisi**, **Orari delle messe**, **Moduli da scaricare**, **Parrocchie**, **Servizi**, **Attività e corsi**, **Dati dell'ente**.
 
 La pagina può essere in inglese: i nomi dei pulsanti sotto sono quelli italiani del sito, mentre i pulsanti dell'editor possono avere un nome leggermente diverso. Se hai dubbi, guarda i pulsanti vicini: l'idea è sempre la stessa.
 
