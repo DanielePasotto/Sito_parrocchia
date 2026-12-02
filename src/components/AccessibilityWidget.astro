@@ -25,7 +25,7 @@ const classeManopola =
     id="a11y-pannello"
     role="dialog"
     aria-label="Impostazioni di accessibilità"
-    class="hidden absolute bottom-16 right-0 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-5"
+    class="hidden absolute bottom-16 right-0 w-80 max-w-[calc(100vw-3rem)] max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-5"
   >
     <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 text-lg flex items-center gap-2">
@@ -170,6 +170,8 @@ const classeManopola =
 
   // Lettura vocale
   let inLettura = false;
+  // Frasi tenute in memoria: se il browser le perde a metà (succede in Chrome) la lettura si ferma in silenzio.
+  let frasi: SpeechSynthesisUtterance[] = [];
   const bottoneVoce = $('a11y-voce');
   function impostaVoce(attiva: boolean) {
     inLettura = attiva;
@@ -181,7 +183,30 @@ const classeManopola =
   }
   function fermaVoce() {
     window.speechSynthesis?.cancel();
+    frasi = [];
     impostaVoce(false);
+  }
+  // Pezzi di circa 200 caratteri: Chrome interrompe le letture lunghe dopo una quindicina di secondi.
+  function spezza(testo: string): string[] {
+    const pezzi: string[] = [];
+    const aggiungi = (frase: string) => {
+      if (pezzi.length && pezzi[pezzi.length - 1].length + frase.length <= 200) pezzi[pezzi.length - 1] += frase;
+      else pezzi.push(frase);
+    };
+    for (const frase of testo.replace(/\s+/g, ' ').match(/[^.!?;:]+[.!?;:]*\s*/g) ?? [testo]) {
+      // una frase senza punteggiatura più lunga di 200 caratteri si divide sugli spazi
+      for (let resto = frase; resto; ) {
+        const taglio = resto.length <= 200 ? resto.length : resto.lastIndexOf(' ', 200) + 1 || 200;
+        aggiungi(resto.slice(0, taglio));
+        resto = resto.slice(taglio);
+      }
+    }
+    return pezzi;
+  }
+  if (!window.speechSynthesis) {
+    (bottoneVoce as HTMLButtonElement).disabled = true;
+    $('a11y-voce-testo').textContent = 'Non disponibile in questo browser';
+    bottoneVoce.classList.add('opacity-60', 'cursor-not-allowed');
   }
   bottoneVoce.addEventListener('click', () => {
     if (!window.speechSynthesis) return;
@@ -190,11 +215,15 @@ const classeManopola =
       window.getSelection()?.toString() ||
       document.querySelector('main')?.innerText ||
       'Seleziona del testo per farmelo leggere ad alta voce.';
-    const frase = new SpeechSynthesisUtterance(testo);
-    frase.lang = 'it-IT';
-    frase.onend = frase.onerror = () => impostaVoce(false);
+    frasi = spezza(testo).map((pezzo, i, tutti) => {
+      const f = new SpeechSynthesisUtterance(pezzo);
+      f.lang = 'it-IT';
+      f.onerror = () => impostaVoce(false);
+      if (i === tutti.length - 1) f.onend = () => impostaVoce(false);
+      return f;
+    });
     impostaVoce(true);
-    window.speechSynthesis.speak(frase);
+    frasi.forEach((f) => window.speechSynthesis.speak(f));
   });
 
   $('a11y-reset').addEventListener('click', () => {

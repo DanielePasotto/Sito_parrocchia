@@ -48,8 +48,8 @@ const classeSezioneMobile =
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
-      <div class="flex-1 flex justify-start">
-        <a href={href('/')} class="flex items-center gap-3 group">
+      <div class="flex-1 flex justify-start min-w-0">
+        <a href={href('/')} class="flex items-center gap-3 group min-w-0">
           <div
             class="flex items-center justify-center w-11 h-11 bg-blue-600 group-hover:bg-blue-700 text-white rounded-xl shadow-md transition-colors"
           >
@@ -120,7 +120,7 @@ const classeSezioneMobile =
         </button>
       </div>
 
-      <div class="flex lg:hidden items-center gap-2">
+      <div class="flex lg:hidden items-center gap-2 shrink-0 ml-2">
         <button type="button" data-tema class={classeTema} aria-label="Passa al tema scuro" title="Tema chiaro / scuro">
           <Moon class="w-5 h-5 dark:hidden" />
           <Sun class="w-5 h-5 hidden dark:block" />
@@ -208,8 +208,9 @@ const classeSezioneMobile =
     bottone.querySelector('[data-icona="chiudi"]')?.classList.toggle('hidden', !aperto);
   });
 
-  // Esc chiude i menu a tendina aperti col focus
+  // Esc chiude i menu a tendina aperti col focus (solo quelli: gli altri pannelli gestiscono Esc da soli)
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const attivo = document.activeElement;
+    if (e.key === 'Escape' && attivo instanceof HTMLElement && attivo.closest('nav .group')) attivo.blur();
   });
 </script>
