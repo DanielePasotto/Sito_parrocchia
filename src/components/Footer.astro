@@ -15,12 +15,13 @@ const linkNavigazione = [
   { nome: 'Modulistica Download', url: '/modulistica' },
   { nome: 'Contatti e Mappe', url: '/contatti' },
 ];
-const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4';
+// Da lg in su i titoli hanno la stessa altezza del logo (h-10): così stanno sulla stessa linea.
+const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4 lg:h-10 lg:flex lg:items-center';
 ---
 
 <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr] gap-x-10 gap-y-10">
       <div class="space-y-4">
         <div class="flex items-center gap-3">
           <div class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-xl">
@@ -38,7 +39,7 @@ const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4'
           </div>
           <div class="flex items-center gap-2">
             <Mail class="w-4 h-4 text-blue-400 shrink-0" />
-            <span>segreteriazevio@unitapastoralezeviana.it</span>
+            <span class="min-w-0">segreteriazevio@<wbr />unitapastoralezeviana.it</span>
           </div>
           <div class="flex items-start gap-2">
             <MapPin class="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
@@ -98,7 +99,7 @@ const titolo = 'text-sm font-extrabold uppercase tracking-wider text-white mb-4'
 
     <div class="my-10 border-t border-slate-800"></div>
 
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-x-6 gap-y-3 text-xs text-slate-300">
       <div>&copy; {new Date().getFullYear()} Unità Pastorale Zeviana. Tutti i diritti riservati.</div>
       <div class="flex flex-wrap gap-4">
         <a href={href('/privacy')} class="hover:text-white transition-colors">Informativa Privacy</a>
