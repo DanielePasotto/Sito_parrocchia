@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Tema scuro: attivo con la classe .dark su <html> (impostata da BaseLayout e dal pulsante nell'header). */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Tema scuro: attivo con la classe .dark su <html> (impostata da BaseLayout e dal pulsante nell'header).
+   Resta spento con «Lettura facilitata» e «Contrasto elevato», che hanno colori propri. */
+@custom-variant dark (&:where(html.dark:not(.reading-mode, .high-contrast), html.dark:not(.reading-mode, .high-contrast) *));
 
 :root {
   --background: #f6f3ee; /* warm paper */
@@ -25,7 +26,7 @@ html.dark {
   --a-100: #d9ebdd;
   --a-200: #b4d6bd;
   --a-300: #8fd0a4;
-  --a-400: #6fbf8a;
+  --a-400: #79c996;
   --a-500: #2f7d4c;
   --a-600: #256a40;
   --a-700: #1f5836;
@@ -40,7 +41,7 @@ html[data-season="quaresima"] { /* viola: Avvento e Quaresima */
   --a-100: #e8def4;
   --a-200: #d1bde8;
   --a-300: #c9b2ee;
-  --a-400: #bda0e8;
+  --a-400: #c6acec;
   --a-500: #8052c0;
   --a-600: #6b3fa0;
   --a-700: #583283;
@@ -102,6 +103,7 @@ html[data-season="pentecoste"] { /* rosso: Pentecoste */
   --color-slate-100: #ece7de;  /* secondary bg/light border in light mode */
   --color-slate-200: #d9d2c5;  /* standard border color */
   --color-slate-500: #596576;  /* secondary text, >=4.5:1 on paper */
+  --color-slate-400: #b3bfd0;  /* testo secondario nel tema scuro, >=4.5:1 sulle card */
   --color-slate-700: #3b495c;  /* softer slate-700 */
   --color-slate-800: #293548;  /* softer slate-800 */
   --color-slate-900: #384459;  /* soft dark card bg (slate-700 equivalent) */
@@ -118,6 +120,8 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* Indirizzi email e parole lunghe vanno a capo invece di allargare la pagina (succede col testo grande). */
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -147,11 +151,13 @@ h1, h2, h3 {
 
 
 /* ==========================================================================
-   Accessibility: Reading Mode (Soft Cream Sfondo)
+   Accessibilità: lettura facilitata (sfondo crema)
+   Sostituisce anche il tema scuro: con questa modalità il sito è sempre chiaro.
    ========================================================================== */
 html.reading-mode {
-  --background: #fbf0e3 !important; /* Sepia/Cream light background */
-  --foreground: #2d241e !important; /* Sepia dark text */
+  --background: #fbf0e3 !important;
+  --foreground: #2d241e !important;
+  color-scheme: light;
 }
 
 html.reading-mode body {
@@ -159,8 +165,8 @@ html.reading-mode body {
   color: #2d241e !important;
 }
 
-html.reading-mode .bg-white, 
-html.reading-mode .bg-slate-50, 
+html.reading-mode .bg-white,
+html.reading-mode .bg-slate-50,
 html.reading-mode .bg-slate-100 {
   background-color: #fcf6ee !important;
   color: #2d241e !important;
@@ -174,79 +180,80 @@ html.reading-mode .text-slate-600 {
 }
 
 /* ==========================================================================
-   Accessibility: High Contrast Mode (Nero su Bianco / Contrasto Elevato)
+   Accessibilità: contrasto elevato (bianco su nero, link gialli)
+   Vale per tutto il sito, anche per le classi aggiunte in futuro: i colori
+   sono forzati su ogni elemento invece che su un elenco di classi.
    ========================================================================== */
 html.high-contrast {
   --background: #000000 !important;
   --foreground: #ffffff !important;
+  color-scheme: dark;
 }
 
+html.high-contrast,
 html.high-contrast body {
   background-color: #000000 !important;
   color: #ffffff !important;
 }
 
-html.high-contrast * {
+html.high-contrast body * {
+  color: #ffffff !important;
   box-shadow: none !important;
   text-shadow: none !important;
   transition: none !important;
 }
 
-html.high-contrast a, 
-html.high-contrast button {
-  text-decoration: underline !important;
-  color: #ffff00 !important; /* Bright Yellow links */
+/* Ogni riquadro con uno sfondo colorato o bianco diventa nero con bordo bianco. */
+html.high-contrast :is(
+    [class*="bg-white"],
+    [class*="bg-slate-"],
+    [class*="bg-blue-"],
+    [class*="bg-red-"],
+    [class*="bg-green-"],
+    [class*="bg-emerald-"],
+    [class*="bg-amber-"]
+  ) {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
 }
 
-html.high-contrast a:hover, 
+html.high-contrast a,
+html.high-contrast button {
+  color: #ffff00 !important;
+  text-decoration: underline !important;
+}
+
+html.high-contrast a:hover,
 html.high-contrast button:hover {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
+/* Al passaggio del mouse anche icone e testi interni diventano neri, altrimenti restano bianchi su bianco. */
+html.high-contrast :is(a, button):hover * {
+  color: #000000 !important;
+}
 
-html.high-contrast select {
+html.high-contrast ::placeholder {
+  color: #ffffff !important;
+  opacity: 1;
+}
+
+html.high-contrast :is(input, textarea, select) {
   background-color: #000000 !important;
   color: #ffffff !important;
   border: 2px solid #ffffff !important;
 }
 
-html.high-contrast .bg-white,
-html.high-contrast .bg-slate-50,
-html.high-contrast .bg-slate-100,
-html.high-contrast .bg-slate-900,
-html.high-contrast .bg-slate-950,
-html.high-contrast .bg-slate-50\/50,
-html.high-contrast .bg-slate-950\/40,
-html.high-contrast .bg-blue-50,
-html.high-contrast .bg-blue-600 {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border: 2px solid #ffffff !important;
+html.high-contrast :focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 2px;
 }
 
-html.high-contrast .border, 
-html.high-contrast .border-slate-200, 
-html.high-contrast .border-slate-800,
-html.high-contrast .border-slate-200\/60,
-html.high-contrast .border-slate-800\/80 {
-  border-color: #ffffff !important;
-  border-width: 2px !important;
+/* Interruttori del widget: giallo = attivo, nero = spento, manopola sempre bianca. */
+html.high-contrast [role="switch"][aria-checked="true"] {
+  background-color: #ffff00 !important;
 }
-
-html.high-contrast .text-slate-800,
-html.high-contrast .text-slate-700,
-html.high-contrast .text-slate-600,
-
-html.high-contrast .text-slate-500,
-html.high-contrast .text-slate-400,
-html.high-contrast .text-blue-600,
-html.high-contrast .text-blue-800 {
-  color: #ffffff !important;
-}
-
-html.high-contrast .bg-blue-100,
-html.high-contrast .text-blue-800 {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border: 1px solid #ffffff !important;
+html.high-contrast [role="switch"] > span {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
 }
