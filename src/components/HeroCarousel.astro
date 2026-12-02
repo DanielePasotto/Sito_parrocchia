@@ -80,10 +80,30 @@ const chiese = [
     });
   }
 
-  pulsanti.forEach((p, n) => p.addEventListener('click', () => mostra(n)));
-
   // Rotazione automatica ogni 6 secondi, tranne per chi ha chiesto meno animazioni.
-  if (slide.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => mostra((corrente + 1) % slide.length), 6000);
-  }
+  // Si ferma mentre il mouse o il focus sono sul carosello e per sempre dopo una scelta manuale (WCAG 2.2.2).
+  const riposo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer: ReturnType<typeof setInterval> | undefined;
+  let sceltaManuale = false;
+  const avvia = () => {
+    if (riposo || sceltaManuale || slide.length < 2 || timer) return;
+    timer = setInterval(() => mostra((corrente + 1) % slide.length), 6000);
+  };
+  const ferma = () => {
+    clearInterval(timer);
+    timer = undefined;
+  };
+
+  pulsanti.forEach((p, n) =>
+    p.addEventListener('click', () => {
+      sceltaManuale = true;
+      ferma();
+      mostra(n);
+    }),
+  );
+  radice?.addEventListener('mouseenter', ferma);
+  radice?.addEventListener('mouseleave', avvia);
+  radice?.addEventListener('focusin', ferma);
+  radice?.addEventListener('focusout', avvia);
+  avvia();
 </script>
